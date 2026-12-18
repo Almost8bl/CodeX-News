@@ -3,141 +3,649 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CodeX | تقارير فلسطين</title>
-  <!-- Favicons -->
-  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="android-chrome-192x192.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="android-chrome-512x512.png">
+    <title>CodeX | ملحق الحوادث — تقارير غزة وفلسطين</title>
 
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="android-chrome-512x512.png">
+
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
+    <!-- FontAwesome (مهم جداً عشان الأيقونات اللي في gaza.js تظهر) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Arabic Newspaper Fonts: Amiri (للعناوين الصحفية) + Cairo (للنصوص) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="gaza.css"> <style>
-        /* This ensures the font is applied correctly, overriding Tailwind's default */
-        body, .font-cairo {
+    <style>
+        :root {
+            --paper-bg: #f1ede4;
+            --paper-card: #f8f5ee;
+            --paper-darker: #e5dfd3;
+            --ink-black: #141414;
+            --ink-muted: #4a453e;
+            --crimson: #8b0000;
+            --crimson-bright: #b60101;
+            --olive-dark: #1f4d2e;
+        }
+
+        /* ملمس ورق الجريدة المطبوعة */
+        body {
             font-family: 'Cairo', sans-serif;
+            background-color: var(--paper-bg);
+            color: var(--ink-black);
+            background-image:
+                radial-gradient(rgba(20, 20, 20, 0.04) 1px, transparent 0),
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.03), transparent 180px);
+            background-size: 16px 16px, 100% 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .font-editorial {
+            font-family: 'Amiri', serif;
+        }
+
+        .font-cairo {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* خطوط الفواصل الصحفية المزدوجة */
+        .newspaper-double-rule {
+            border-top: 3px solid var(--ink-black);
+            border-bottom: 1px solid var(--ink-black);
+            height: 6px;
+        }
+
+        .newspaper-double-rule-red {
+            border-top: 3px solid var(--crimson);
+            border-bottom: 1px solid var(--ink-black);
+            height: 6px;
+        }
+
+        /* شريط الحداد والتوثيق العلوي */
+        .mourning-ticker {
+            background-color: #0d0d0d;
+            color: #e8e3d9;
+            border-bottom: 2px solid var(--crimson);
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #dc2626;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulseRed 1.8s infinite;
+        }
+
+        @keyframes pulseRed {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.35; transform: scale(0.85); }
+        }
+
+        /* ختم "ملف حوادث" */
+        .incident-stamp {
+            border: 2px solid var(--crimson);
+            color: var(--crimson);
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            transform: rotate(-2deg);
+            box-shadow: inset 0 0 0 1px rgba(139, 0, 0, 0.25);
+        }
+
+        /* =========================================================
+           إعادة تنسيق العناصر المحقونة ديناميكياً من ملف gaza.js
+           عشان تندمج بالكامل مع طابع صفحة الحوادث في الجريدة
+           ========================================================= */
+
+        /* 1. قائمة البلاغات والتقارير في العمود الجانبي */
+        #reports-list-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        #reports-list-nav .news-item {
+            background-color: transparent !important;
+            border-radius: 0 !important;
+            margin: 0 !important;
+            padding: 14px 12px !important;
+            border-bottom: 1px dashed rgba(20, 20, 20, 0.28) !important;
+            border-right: 4px solid transparent !important;
+            color: var(--ink-black) !important;
+            transition: all 0.2s ease !important;
+            position: relative;
+        }
+
+        #reports-list-nav .news-item:hover {
+            background-color: var(--paper-darker) !important;
+            border-right-color: var(--ink-black) !important;
+        }
+
+        #reports-list-nav .news-item.active {
+            background-color: var(--ink-black) !important;
+            color: var(--paper-card) !important;
+            border-right: 5px solid var(--crimson-bright) !important;
+            border-bottom-color: var(--ink-black) !important;
+        }
+
+        #reports-list-nav .news-item > div:first-child {
+            font-size: 0.72rem !important;
+            letter-spacing: 0.03em;
+            color: var(--crimson) !important;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        #reports-list-nav .news-item > div:first-child::before {
+            content: "■";
+            font-size: 0.55rem;
+        }
+
+        #reports-list-nav .news-item.active > div:first-child {
+            color: #f87171 !important;
+        }
+
+        #reports-list-nav .news-item > div:last-child {
+            font-family: 'Amiri', serif !important;
+            font-size: 1.15rem !important;
+            font-weight: 700 !important;
+            line-height: 1.45 !important;
+            color: var(--ink-black) !important;
+        }
+
+        #reports-list-nav .news-item.active > div:last-child {
+            color: #ffffff !important;
+        }
+
+        /* 2. جسم التقرير الرئيسي (العمود التحريري) */
+        #main-content .report-detail-container {
+            background-color: var(--paper-card) !important;
+            border-radius: 0 !important;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06) !important;
+            border: 1px solid #c9c1b2 !important;
+            border-top: 5px solid var(--ink-black) !important;
+            padding: 2rem 2.25rem !important;
+        }
+
+        @media (max-width: 768px) {
+            #main-content .report-detail-container {
+                padding: 1.25rem !important;
+            }
+        }
+
+        /* عنوان التقرير (مانشيت الحادثة) */
+        #main-content .report-detail-container h1 {
+            font-family: 'Amiri', serif !important;
+            color: var(--ink-black) !important;
+            font-weight: 700 !important;
+            line-height: 1.3 !important;
+            border-bottom: 2px solid var(--ink-black);
+            padding-bottom: 1rem;
+            margin-bottom: 1.25rem !important;
+            text-align: right !important;
+        }
+
+        /* صورة الحادثة بطابع صحفي جاد */
+        #main-content .report-detail-container img {
+            border-radius: 0 !important;
+            border: 4px solid #ffffff !important;
+            outline: 1px solid #9e9689 !important;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14) !important;
+            filter: contrast(1.06) saturate(0.82);
+            transition: filter 0.35s ease;
+        }
+
+        #main-content .report-detail-container img:hover {
+            filter: contrast(1.04) saturate(1);
+        }
+
+        /* شريط بيانات التقرير (التاريخ / المصدر / الفئة) */
+        #main-content .report-meta {
+            background-color: var(--paper-darker);
+            padding: 0.65rem 1rem !important;
+            border-top: 1px solid var(--ink-black);
+            border-bottom: 1px solid var(--ink-black) !important;
+            justify-content: flex-start !important;
+            gap: 0.75rem 1.25rem;
+            color: var(--ink-muted) !important;
+            font-size: 0.85rem !important;
+        }
+
+        #main-content .report-meta i {
+            color: var(--crimson) !important;
+        }
+
+        /* صندوق خلاصة التقرير (برقية ميدانية) */
+        #main-content .report-body > div.bg-blue-50 {
+            background-color: #ebe4d6 !important;
+            border-radius: 0 !important;
+            border: 1px solid #c7bca8 !important;
+            border-right: 5px solid var(--crimson) !important;
+            box-shadow: none !important;
+        }
+
+        #main-content .report-body > div.bg-blue-50 h3,
+        #main-content .report-body > div.bg-blue-50 i {
+            color: var(--crimson) !important;
+            font-family: 'Amiri', serif !important;
+        }
+
+        /* نص المقال الصحفي */
+        #main-content .report-body {
+            color: #1c1917 !important;
+            font-size: 1.1rem !important;
+            line-height: 2 !important;
+            text-align: justify;
+        }
+
+        #main-content .report-body h2,
+        #main-content .report-body h3 {
+            font-family: 'Amiri', serif;
+            font-weight: 700;
+            color: var(--ink-black);
+            margin-top: 1.75rem;
+            margin-bottom: 0.75rem;
+            border-right: 4px solid var(--crimson);
+            padding-right: 0.75rem;
+        }
+
+        #main-content .report-body p {
+            margin-bottom: 1.15rem;
+        }
+
+        #main-content .report-body blockquote {
+            background-color: var(--paper-darker);
+            border-right: 4px solid var(--ink-black);
+            padding: 1rem 1.25rem;
+            margin: 1.5rem 0;
+            font-family: 'Amiri', serif;
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        /* صندوق رأي CodeX News */
+        #main-content .report-body > div.border-t-4 {
+            border-radius: 0 !important;
+            border: 1px solid #bdb4a4 !important;
+            border-top: 4px solid var(--crimson) !important;
+            background-color: #f3ece0 !important;
+            color: var(--ink-black) !important;
+            box-shadow: none !important;
+        }
+
+        /* الوسوم (التاجز) بطابع أرشيفي */
+        #main-content .report-tags {
+            border-top: 2px double var(--ink-black) !important;
+            text-align: right !important;
+        }
+
+        #main-content .report-tags span.rounded-full {
+            border-radius: 0 !important;
+            background-color: var(--paper-darker) !important;
+            color: var(--ink-black) !important;
+            border: 1px solid #9a9183 !important;
+            font-size: 0.8rem !important;
+            padding: 0.25rem 0.75rem !important;
+            box-shadow: none !important;
+        }
+
+        #main-content .report-tags span.rounded-full:hover {
+            background-color: var(--ink-black) !important;
+            color: #ffffff !important;
+        }
+
+        /* رسالة التضامن السفلية (إن ظهرت من gaza.js) */
+        #main-content .gaza-message-container {
+            border-radius: 0 !important;
+            background-color: #111111 !important;
+            border: 2px solid var(--ink-black);
+            border-top: 5px solid var(--crimson);
+        }
+
+        /* تأثير قطرات الدم الهادئ للتقارير المأساوية التي يفعّلها gaza.js */
+        .blood-drip-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            display: flex;
+            justify-content: space-around;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .blood-drip {
+            width: 3px;
+            background: linear-gradient(to bottom, #7f0000, #b91c1c, transparent);
+            border-radius: 0 0 4px 4px;
+            opacity: 0.65;
+            animation: dripFall 5.5s infinite ease-in;
+        }
+
+        .blood-drip:nth-child(odd) { height: 34px; animation-duration: 4.8s; animation-delay: 0.4s; }
+        .blood-drip:nth-child(even) { height: 52px; animation-duration: 6.2s; animation-delay: 1.1s; }
+        .blood-drip:nth-child(3n) { height: 24px; animation-duration: 5.1s; animation-delay: 2s; }
+
+        @keyframes dripFall {
+            0% { transform: translateY(-45px); opacity: 0; }
+            25% { opacity: 0.7; }
+            85% { transform: translateY(18px); opacity: 0.55; }
+            100% { transform: translateY(35px); opacity: 0; }
+        }
+
+        /* شريط تمرير مخصص لقائمة البلاغات */
+        .archive-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .archive-scroll::-webkit-scrollbar-track {
+            background: var(--paper-darker);
+        }
+        .archive-scroll::-webkit-scrollbar-thumb {
+            background: #78716c;
+        }
+        .archive-scroll::-webkit-scrollbar-thumb:hover {
+            background: var(--crimson);
         }
     </style>
 </head>
 <body>
 
-<header class="bg-white shadow-md sticky top-0 z-50 font-cairo">
-    <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-16">
-            <div class="flex flex-col items-center justify-center">
-                <h2 class="text-4xl md:text-5xl font-extrabold drop-shadow-md leading-tight font-serif">
-                    <span style="color: #000000;">Code</span><span style="color: #b60101;">X</span>
-                </h2>
-                <p class="text-lg md:text-xl font-semibold text-black -mt-1">
-                    News
-                </p>
+    <!-- شريط الحداد العاجل أعلى الجريدة -->
+    <div class="mourning-ticker text-xs sm:text-sm py-2 px-4">
+        <div class="container mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 font-bold">
+                <span class="pulse-dot"></span>
+                <span class="text-red-500">ملف خاص ومفتوح:</span>
+                <span>توثيق ميداني لمأساة قطاع غزة — سجل الوقائع والشهادات</span>
             </div>
-            <div class="hidden lg:block">
-                <ul id="nav-links" class="flex items-center space-x-2">
-                    <li><a href="index.html" class="block px-3 py-2 text-gray-700 hover:text-red-700" data-page="آخر الأخبار">آخر الأخبار</a></li>
-                    <li class="relative group">
-                        <a href="News reports.html" class="px-3 py-2 text-gray-700 hover:text-red-700 font-semibold flex items-center" data-page="تقارير">
-                            تقارير
-                            <svg class="w-4 h-4 mr-1 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                            </svg>
-                        </a>
-                        <div class="absolute right-0 w-48 bg-white rounded-md shadow-lg pt-3 pb-1 z-20 opacity-0 group-hover:opacity-100 invisible group-hover:visible transition duration-200">
-                            <a href="News Gain.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-700" data-page="تحقيقات">تحقيقات</a>
-                            <a href="News Analytics.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-700" data-page="تحليلات">تحليلات</a>
-                            <a href="News Opinion.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-700" data-page="مقالات رأي">مقالات رأي</a>
-                        </div>
-                    </li>
-
-                    <li><a href="News politics.html" class="px-3 py-2 text-gray-700 hover:text-red-700 font-semibold" data-page="سياسة">سياسة</a></li>
-                    <li><a href="News economy.html" class="px-3 py-2 text-gray-700 hover:text-red-700 font-semibold" data-page="اقتصاد">اقتصاد</a></li>
-                    <li><a href="News world.html" class="px-3 py-2 text-gray-700 hover:text-red-700 font-semibold" data-page="العالم">العالم</a></li>
-                    <li><a href="News send.html" class="px-3 py-2 text-gray-700 hover:text-red-700 font-semibold" data-page="رسالة">رسالة</a></li>
-                    <li><a href="gaza.html" class="px-3 py-2 text-gray-700 hover:text-red-700 font-semibold" data-page="غزة">غزة</a></li>
-                    <li class="relative group">
-                        <a href="News technology.html" class="px-3 py-2 text-gray-700 hover:text-red-700 font-semibold flex items-center" data-page="تكنولوجيا">
-                            تكنولوجيا
-                            <svg class="w-4 h-4 mr-1 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                            </svg>
-                        </a>
-                        <div class="absolute right-0 w-48 bg-white rounded-md shadow-lg pt-3 pb-1 z-20 opacity-0 group-hover:opacity-100 invisible group-hover:visible transition duration-200">
-                            <a href="AI.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-700" data-page="الذكاء الاصطناعي">الذكاء الاصطناعي</a>
-                            <a href="Devices.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-700" data-page="أجهزة">أجهزة</a>
-                            <a href="Software.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-700" data-page="برمجيات">برمجيات</a>
-                        </div>
-                    </li>
-
-                    <li><a href="News sports.html" class="px-3 py-2 text-gray-700 hover:text-red-700 font-semibold" data-page="رياضة">رياضة</a></li>
-                </ul>
-            </div>
-
-            <div class="lg:hidden">
-                <button id="mobile-menu-button" class="text-gray-700 hover:text-red-700 focus:outline-none">
-                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
-                    </svg>
-                </button>
+            <div class="flex items-center gap-3 text-xs text-stone-400">
+                <span class="tracking-wider font-semibold text-stone-200">#All_Eyes_on_Gaza</span>
+                <span class="hidden sm:inline">|</span>
+                <span id="newspaper-date" class="hidden sm:inline"></span>
             </div>
         </div>
-
-        <div id="mobile-menu" class="hidden lg:hidden pb-4">
-            <ul id="mobile-nav-links" class="flex flex-col space-y-2 mt-2">
-                <li><a href="index.html" class="block px-3 py-2 text-gray-700 hover:text-red-700" data-page="آخر الأخبار">آخر الأخبار</a></li>
-                <li><a href="News reports.html" class="block px-3 py-2 text-gray-700 hover:text-red-700" data-page="تقارير">تقارير</a></li>
-                <li><a href="News politics.html" class="block px-3 py-2 text-gray-700 hover:text-red-700" data-page="سياسة">سياسة</a></li>
-                <li><a href="News economy.html" class="block px-3 py-2 text-gray-700 hover:text-red-700" data-page="اقتصاد">اقتصاد</a></li>
-                <li><a href="News world.html" class="block px-3 py-2 text-gray-700 hover:text-red-700" data-page="العالم">العالم</a></li>
-                <li><a href="News send.html" class="px-3 py-2 text-gray-700 hover:text-red-700 font-semibold" data-page="رسالة">رسالة</a></li>
-                    <li><a href="gaza.html" class="px-3 py-2 text-gray-700 hover:text-red-700 font-semibold" data-page="غزة">غزة</a></li>
-                <li><a href="News technology.html" class="block px-3 py-2 text-gray-700 hover:text-red-700" data-page="تكنولوجيا">تكنولوجيا</a></li>
-                <li><a href="News sports.html" class="block px-3 py-2 text-gray-700 hover:text-red-700" data-page="رياضة">رياضة</a></li>
-            </ul>
-        </div>
-    </nav>
-</header>
-    <div id="app-container">
-        <aside id="sidebar">
-            <div class="sidebar-header">
-                <h2>// حكاية الأرض</h2> <span>All_eyes_on_Gaza#
-</span> </div>
-            <nav id="reports-list-nav"> </nav>
-        </aside>
-
-        <main id="main-content">
-            <div class="placeholder">
-  <h2>جاري تحميل التقارير الفلسطينية من الخوادم...</h2>
-<p> يرجى الانتظار قليلاً حتى تظهر قائمة التقارير الفلسطينية.</p>
-
-        </main>
-
-        <footer id="main-footer">
-            <div class="social-links">
-                <a href="https://www.youtube.com/@CodeX-dev-eazy">YouTube</a>
-                <a href="https://discord.gg/QQAEpsnKZF">Discord</a>
-                <a href="https://x.com/CodeXdeveazy">X (Twitter)</a>
-            </div>
-            <div class="footer-actions">
-                <a href="https://almost8bl.github.io/CodeX.-/" class="back-to-home-button">الموقع الرسمي</a>
-            </div>
-            <div class="copyright">
-                © 2025 CodeX News Corp. All Rights Reserved.
-            </div>
-        </footer>
     </div>
 
+    <!-- ترويسة الجريدة الرسمية (Masthead) -->
+    <header class="bg-[#f4f1ea] border-b-2 border-neutral-900 sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- الصف العلوي: الترويسة -->
+            <div class="py-3 border-b border-neutral-400/70 flex items-center justify-between gap-4">
+                <!-- يمين الترويسة: تصنيف الملحق -->
+                <div class="hidden md:flex flex-col text-right text-xs text-stone-700 leading-relaxed min-w-[170px]">
+                    <span class="font-bold text-neutral-900">ملحق الحوادث والتوثيق</span>
+                    <span>القسم الفلسطيني — تغطية استثنائية</span>
+                </div>
+
+                <!-- المنتصف: اسم الجريدة CodeX News -->
+                <a href="index.html" class="flex flex-col items-center justify-center text-center group">
+                    <div class="flex items-baseline gap-2">
+                        <h2 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-none font-serif">
+                            <span style="color: #141414;">Code</span><span style="color: #991b1b;">X</span>
+                        </h2>
+                        <span class="text-sm sm:text-base font-bold uppercase tracking-widest border-r-2 border-neutral-900 pr-2 text-neutral-800">
+                            News
+                        </span>
+                    </div>
+                    <p class="text-[11px] sm:text-xs text-stone-600 mt-1 font-editorial tracking-wide">
+                        «الذاكرة التي لا تسقط بالتقادم.. وتوثيق الحقيقة كما وقعت»
+                    </p>
+                </a>
+
+                <!-- يسار الترويسة: شعار القسم + زر الموبايل -->
+                <div class="flex items-center justify-end min-w-[40px] md:min-w-[170px]">
+                    <div class="hidden md:flex flex-col items-end text-xs">
+                        <span class="bg-neutral-900 text-[#f1ede4] px-2.5 py-0.5 font-bold tracking-wide">
+                            إصدار خاص • غزة
+                        </span>
+                        <span class="text-red-800 font-bold mt-1">
+                            سجل الحوادث اليومية
+                        </span>
+                    </div>
+
+                    <div class="lg:hidden">
+                        <button id="mobile-menu-button" class="p-2 border border-neutral-900 text-neutral-900 hover:bg-neutral-900 hover:text-white transition" aria-label="فتح القائمة">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط أقسام الجريدة (Desktop Navigation) -->
+            <nav class="hidden lg:block py-1.5">
+                <ul id="nav-links" class="flex items-center justify-center flex-wrap gap-1 text-sm">
+                    <li><a href="index.html" class="block px-3 py-1.5 text-gray-700 hover:text-red-800 font-semibold transition" data-page="آخر الأخبار">آخر الأخبار</a></li>
+                    <li class="text-stone-400 select-none">|</li>
+
+                    <li class="relative group">
+                        <a href="News reports.html" class="px-3 py-1.5 text-gray-700 hover:text-red-800 font-semibold flex items-center transition" data-page="تقارير">
+                            تقارير
+                            <svg class="w-3.5 h-3.5 mr-1 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </a>
+                        <div class="absolute right-0 w-48 bg-[#f8f5ee] border border-neutral-900 shadow-lg py-1 z-30 opacity-0 group-hover:opacity-100 invisible group-hover:visible transition duration-200">
+                            <a href="News Gain.html" class="block px-4 py-2 text-sm text-neutral-800 hover:bg-neutral-900 hover:text-[#f8f5ee]" data-page="تحقيقات">تحقيقات</a>
+                            <a href="News Analytics.html" class="block px-4 py-2 text-sm text-neutral-800 hover:bg-neutral-900 hover:text-[#f8f5ee]" data-page="تحليلات">تحليلات</a>
+                            <a href="News Opinion.html" class="block px-4 py-2 text-sm text-neutral-800 hover:bg-neutral-900 hover:text-[#f8f5ee]" data-page="مقالات رأي">مقالات رأي</a>
+                        </div>
+                    </li>
+                    <li class="text-stone-400 select-none">|</li>
+
+                    <li><a href="News politics.html" class="px-3 py-1.5 text-gray-700 hover:text-red-800 font-semibold transition" data-page="سياسة">سياسة</a></li>
+                    <li class="text-stone-400 select-none">|</li>
+                    <li><a href="News economy.html" class="px-3 py-1.5 text-gray-700 hover:text-red-800 font-semibold transition" data-page="اقتصاد">اقتصاد</a></li>
+                    <li class="text-stone-400 select-none">|</li>
+                    <li><a href="News world.html" class="px-3 py-1.5 text-gray-700 hover:text-red-800 font-semibold transition" data-page="العالم">العالم</a></li>
+                    <li class="text-stone-400 select-none">|</li>
+                    <li><a href="News send.html" class="px-3 py-1.5 text-gray-700 hover:text-red-800 font-semibold transition" data-page="رسالة">رسالة</a></li>
+                    <li class="text-stone-400 select-none">|</li>
+                    <li><a href="gaza.html" class="px-3 py-1.5 text-red-800 font-extrabold border-b-2 border-red-800" data-page="غزة">ملف غزة</a></li>
+                    <li class="text-stone-400 select-none">|</li>
+
+                    <li class="relative group">
+                        <a href="News technology.html" class="px-3 py-1.5 text-gray-700 hover:text-red-800 font-semibold flex items-center transition" data-page="تكنولوجيا">
+                            تكنولوجيا
+                            <svg class="w-3.5 h-3.5 mr-1 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </a>
+                        <div class="absolute right-0 w-48 bg-[#f8f5ee] border border-neutral-900 shadow-lg py-1 z-30 opacity-0 group-hover:opacity-100 invisible group-hover:visible transition duration-200">
+                            <a href="AI.html" class="block px-4 py-2 text-sm text-neutral-800 hover:bg-neutral-900 hover:text-[#f8f5ee]" data-page="الذكاء الاصطناعي">الذكاء الاصطناعي</a>
+                            <a href="Devices.html" class="block px-4 py-2 text-sm text-neutral-800 hover:bg-neutral-900 hover:text-[#f8f5ee]" data-page="أجهزة">أجهزة</a>
+                            <a href="Software.html" class="block px-4 py-2 text-sm text-neutral-800 hover:bg-neutral-900 hover:text-[#f8f5ee]" data-page="برمجيات">برمجيات</a>
+                        </div>
+                    </li>
+                    <li class="text-stone-400 select-none">|</li>
+
+                    <li><a href="News sports.html" class="px-3 py-1.5 text-gray-700 hover:text-red-800 font-semibold transition" data-page="رياضة">رياضة</a></li>
+                </ul>
+            </nav>
+
+            <!-- قائمة الموبايل -->
+            <div id="mobile-menu" class="hidden lg:hidden pb-4 border-t border-neutral-300 mt-2">
+                <ul id="mobile-nav-links" class="flex flex-col divide-y divide-stone-300 mt-2 text-sm">
+                    <li><a href="index.html" class="block px-3 py-2.5 text-gray-800 hover:bg-stone-200" data-page="آخر الأخبار">آخر الأخبار</a></li>
+                    <li><a href="News reports.html" class="block px-3 py-2.5 text-gray-800 hover:bg-stone-200" data-page="تقارير">تقارير</a></li>
+                    <li><a href="News politics.html" class="block px-3 py-2.5 text-gray-800 hover:bg-stone-200" data-page="سياسة">سياسة</a></li>
+                    <li><a href="News economy.html" class="block px-3 py-2.5 text-gray-800 hover:bg-stone-200" data-page="اقتصاد">اقتصاد</a></li>
+                    <li><a href="News world.html" class="block px-3 py-2.5 text-gray-800 hover:bg-stone-200" data-page="العالم">العالم</a></li>
+                    <li><a href="News send.html" class="block px-3 py-2.5 text-gray-800 hover:bg-stone-200 font-semibold" data-page="رسالة">رسالة</a></li>
+                    <li><a href="gaza.html" class="block px-3 py-2.5 text-red-800 bg-red-50/60 font-extrabold" data-page="غزة">ملف غزة (الحوادث)</a></li>
+                    <li><a href="News technology.html" class="block px-3 py-2.5 text-gray-800 hover:bg-stone-200" data-page="تكنولوجيا">تكنولوجيا</a></li>
+                    <li><a href="News sports.html" class="block px-3 py-2.5 text-gray-800 hover:bg-stone-200" data-page="رياضة">رياضة</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- مانشيت الصفحة الرئيسي (غلاف صفحة الحوادث) -->
+    <section class="container mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
+        <div class="bg-[#f8f5ee] border-2 border-neutral-900 p-5 sm:p-7 relative overflow-hidden">
+            <!-- شريط علم فلسطين الرفيع أعلى المانشيت -->
+            <div class="absolute top-0 left-0 right-0 h-1.5 flex">
+                <div class="w-1/4 bg-black"></div>
+                <div class="w-1/4 bg-[#8b0000]"></div>
+                <div class="w-1/4 bg-white border-b border-stone-300"></div>
+                <div class="w-1/4 bg-[#1f4d2e]"></div>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pt-1">
+                <div>
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="bg-[#8b0000] text-white text-xs font-bold px-2.5 py-1 tracking-wide">
+                            صفحة الحوادث والتوثيق
+                        </span>
+                        <span class="text-xs font-semibold text-stone-600">
+                            سجل الانتهاكات والمآسي الإنسانية • قطاع غزة
+                        </span>
+                    </div>
+                    <h1 class="font-editorial text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-950 leading-tight">
+                        حكاية الأرض.. سجل الدماء والصمود تحت الركام
+                    </h1>
+                    <p class="text-sm sm:text-base text-stone-700 mt-2 max-w-3xl leading-relaxed">
+                        ملف أرشيفي مفتوح يوثّق الوقائع الميدانية، المآسي الإنسانية، والشهادات الحية من قلب غزة وفلسطين — لأن ما يُنسى يتكرر، ولأن الأرقام ليست مجرد إحصاءات بل أرواح وبيوت.
+                    </p>
+                </div>
+
+                <!-- ختم صحفي -->
+                <div class="incident-stamp px-4 py-2 text-center shrink-0 self-end md:self-center">
+                    <div class="text-[11px] uppercase tracking-widest">ملف توثيق رسمي</div>
+                    <div class="text-lg font-editorial leading-tight">لا يُغلق</div>
+                </div>
+            </div>
+        </div>
+        <div class="newspaper-double-rule-red mt-3"></div>
+    </section>
+
+    <!-- المحتوى الرئيسي: تخطيط أعمدة الجريدة -->
+    <div id="app-container" class="container mx-auto px-4 sm:px-6 lg:px-8 pb-12 flex-grow">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- العمود الجانبي: فهرس الحوادث والبلاغات -->
+            <aside id="sidebar" class="lg:col-span-4 xl:col-span-3 bg-[#f8f5ee] border border-neutral-900 lg:sticky lg:top-28">
+                <div class="sidebar-header bg-neutral-950 text-[#f1ede4] p-4 border-b-4 border-[#8b0000]">
+                    <div class="flex items-center justify-between">
+                        <h2 class="font-editorial text-2xl font-bold tracking-wide">
+                            فهرس الحوادث
+                        </h2>
+                        <i class="fas fa-newspaper text-red-500 text-lg"></i>
+                    </div>
+                    <div class="flex items-center justify-between mt-1.5 text-xs text-stone-400">
+                        <span>اختر واقعة لقراءة الملف كاملاً</span>
+                        <span class="text-red-400 font-semibold">#All_eyes_on_Gaza</span>
+                    </div>
+                </div>
+
+                <!-- القائمة التي يملؤها gaza.js -->
+                <nav id="reports-list-nav" class="archive-scroll max-h-[55vh] lg:max-h-[70vh] overflow-y-auto">
+                    <div class="p-6 text-center text-stone-600 text-sm">
+                        <i class="fas fa-spinner fa-spin text-red-800 ml-2"></i>
+                        جاري جلب أرشيف البلاغات...
+                    </div>
+                </nav>
+
+                <!-- ملاحظة تحريرية أسفل الفهرس -->
+                <div class="p-3 bg-[#ebe5d8] border-t border-neutral-400 text-[11px] text-stone-700 leading-relaxed">
+                    <i class="fas fa-exclamation-triangle text-red-800 ml-1"></i>
+                    <strong>تنويه تحريري:</strong> تتضمن بعض التقارير تفاصيل وشهادات توثيقية قاسية حول الأوضاع الإنسانية والميدانية.
+                </div>
+            </aside>
+
+            <!-- العمود الرئيسي: عرض ملف الحادثة المختار -->
+            <main id="main-content" class="lg:col-span-8 xl:col-span-9 min-w-0">
+                <div class="placeholder bg-[#f8f5ee] border-2 border-neutral-900 p-10 text-center">
+                    <div class="inline-block border-2 border-neutral-900 p-4 mb-4">
+                        <i class="fas fa-feather-alt text-3xl text-[#8b0000]"></i>
+                    </div>
+                    <h2 class="font-editorial text-3xl font-bold text-neutral-900 mb-3">
+                        جاري استدعاء ملفات التوثيق من الأرشيف...
+                    </h2>
+                    <p class="text-stone-700 text-base max-w-md mx-auto leading-relaxed">
+                        يرجى الانتظار لحظات حتى يكتمل تحميل سجلات الحوادث والتقارير الفلسطينية من الخادم.
+                    </p>
+                </div>
+            </main>
+
+        </div>
+    </div>
+
+    <!-- الترويسة الختامية للجريدة (Footer) -->
+    <footer id="main-footer" class="bg-[#121212] text-[#e5dfd3] border-t-4 border-[#8b0000] mt-auto">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center text-center md:text-right pb-6 border-b border-stone-800">
+                <div>
+                    <h3 class="font-serif text-3xl font-extrabold">
+                        <span class="text-white">Code</span><span class="text-[#b60101]">X</span>
+                        <span class="text-sm font-cairo text-stone-400 mr-1">News</span>
+                    </h3>
+                    <p class="text-xs text-stone-400 mt-2 leading-relaxed">
+                        قسم التوثيق الميداني والملفات الخاصة — تغطية إنسانية وإخبارية مستمرة لقضية فلسطين وغزة.
+                    </p>
+                </div>
+
+                <div class="social-links flex items-center justify-center gap-4 text-sm font-semibold">
+                    <a href="https://www.youtube.com/@CodeX-dev-eazy" target="_blank" class="px-3 py-1.5 border border-stone-700 hover:border-red-600 hover:text-red-400 transition">
+                        <i class="fab fa-youtube ml-1"></i> YouTube
+                    </a>
+                    <a href="https://discord.gg/QQAEpsnKZF" target="_blank" class="px-3 py-1.5 border border-stone-700 hover:border-red-600 hover:text-red-400 transition">
+                        <i class="fab fa-discord ml-1"></i> Discord
+                    </a>
+                    <a href="https://x.com/CodeXdeveazy" target="_blank" class="px-3 py-1.5 border border-stone-700 hover:border-red-600 hover:text-red-400 transition">
+                        <i class="fab fa-x-twitter ml-1"></i> X
+                    </a>
+                </div>
+
+                <div class="footer-actions flex justify-center md:justify-end">
+                    <a href="https://almost8bl.github.io/CodeX.-/" class="back-to-home-button inline-flex items-center gap-2 bg-[#8b0000] hover:bg-[#a30000] text-white text-sm font-bold px-5 py-2.5 border border-red-900 transition">
+                        <i class="fas fa-arrow-right"></i>
+                        <span>العودة للموقع الرسمي</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="copyright text-center text-xs text-stone-500 pt-5 flex flex-col sm:flex-row items-center justify-between gap-2">
+                <span>© 2025 CodeX News Corp. All Rights Reserved.</span>
+                <span class="font-editorial text-stone-400 text-sm">«في الذاكرة.. لن ننسى غزة»</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- عرض تاريخ اليوم في ترويسة الجريدة -->
     <script>
-        document.getElementById('mobile-menu-button').addEventListener('click', function () {
-            const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
-        });
+        (function () {
+            const dateEl = document.getElementById('newspaper-date');
+            if (dateEl) {
+                const now = new Date();
+                dateEl.textContent = now.toLocaleDateString('ar-EG', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+            }
+        })();
     </script>
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <script src="gaza.js"></script> </body>
+
+    <!-- المكتبات وملف جلب بيانات التقارير -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="gaza.js"></script>
+</body>
 </html>
