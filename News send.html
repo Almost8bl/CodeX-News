@@ -4,90 +4,337 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>رسالة من المنتدى الصحفي - CODEX NEWS</title>
-  <!-- Favicons -->
-  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="android-chrome-192x192.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="android-chrome-512x512.png">
 
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="android-chrome-512x512.png">
+
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Fonts: Cairo + Amiri + Cinzel -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;900&family=Cinzel:wght@600;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="News send.css">
-    <link rel="stylesheet" href="News reports.css">
     <style>
-        /* This ensures the font is applied correctly, overriding Tailwind's default */
-        body, .font-cairo {
+        :root {
+            --bg-obsidian: #07080b;
+            --bg-surface: #101218;
+            --gold-light: #f6e2a5;
+            --gold-main: #d4af37;
+            --gold-dark: #8c6b1f;
+            --crimson: #b60101;
+            --crimson-glow: #e11d48;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
             font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-obsidian);
+            color: #e5e7eb;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(182, 1, 1, 0.14), transparent 38%),
+                radial-gradient(circle at 85% 45%, rgba(212, 175, 55, 0.08), transparent 40%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+        }
+
+        .font-amiri { font-family: 'Amiri', serif; }
+        .font-cinzel { font-family: 'Cinzel', serif; }
+
+        /* شاشة التحميل الأنيقة (Preloader) */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background: #050608;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        #preloader.preloader-done,
+        #preloader.hidden,
+        #preloader.fade-out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loader-logo {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            letter-spacing: 0.18em;
+            color: #ffffff;
+            animation: logoPulse 1.6s ease-in-out infinite;
+        }
+
+        .loader-logo .x-char {
+            color: var(--crimson);
+            text-shadow: 0 0 25px rgba(182, 1, 1, 0.85);
+        }
+
+        @keyframes logoPulse {
+            0%, 100% { transform: scale(1); opacity: 0.85; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+
+        /* مؤشر الكتابة في الهيرو */
+        #typing-slogan::after {
+            content: "|";
+            color: var(--gold-main);
+            margin-right: 4px;
+            animation: blinkCursor 0.8s infinite;
+        }
+
+        @keyframes blinkCursor {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* نبض حرف X في البيان الصحفي */
+        .pulse-animation {
+            display: inline-block;
+            color: #dc2626;
+            text-shadow: 0 0 24px rgba(220, 38, 38, 0.7);
+            animation: crimsonPulse 2.4s ease-in-out infinite;
+        }
+
+        @keyframes crimsonPulse {
+            0%, 100% { transform: scale(1); text-shadow: 0 0 18px rgba(220, 38, 38, 0.6); }
+            50% { transform: scale(1.08); text-shadow: 0 0 36px rgba(220, 38, 38, 0.95); }
+        }
+
+        /* النص الذهبي المتدرج */
+        .gold-text {
+            background: linear-gradient(135deg, #fff3c4 0%, #e5c158 35%, #b88a22 70%, #f6e2a5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* إطار صورة فخامة الرئيس */
+        .presidential-frame {
+            position: relative;
+            padding: 6px;
+            background: linear-gradient(145deg, rgba(212, 175, 55, 0.75), rgba(255, 255, 255, 0.08), rgba(182, 1, 1, 0.6));
+            border-radius: 1.25rem;
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85), 0 0 45px rgba(212, 175, 55, 0.14);
+        }
+
+        /* =========================================================
+           التصميم المميز والمبهر لبطاقة «رسالة شكر وتقدير»
+           ========================================================= */
+        .honor-plaque-wrapper {
+            position: relative;
+            border-radius: 1.75rem;
+            padding: 2px;
+            overflow: hidden;
+            box-shadow:
+                0 30px 90px -20px rgba(0, 0, 0, 0.95),
+                0 0 70px -15px rgba(212, 175, 55, 0.28);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+        }
+
+        .honor-plaque-wrapper:hover {
+            transform: translateY(-6px);
+            box-shadow:
+                0 38px 100px -18px rgba(0, 0, 0, 0.98),
+                0 0 95px -10px rgba(212, 175, 55, 0.42);
+        }
+
+        /* هالة ذهبية دوّارة حول حدود اللوحة */
+        .honor-plaque-wrapper::before {
+            content: "";
+            position: absolute;
+            inset: -55%;
+            background: conic-gradient(
+                from 0deg,
+                transparent 0deg,
+                rgba(212, 175, 55, 0.15) 45deg,
+                #f6e2a5 90deg,
+                #d4af37 120deg,
+                transparent 165deg,
+                transparent 210deg,
+                rgba(182, 1, 1, 0.75) 265deg,
+                #f6e2a5 305deg,
+                transparent 360deg
+            );
+            animation: borderOrbit 9s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes borderOrbit {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .honor-plaque-inner {
+            position: relative;
+            z-index: 1;
+            border-radius: calc(1.75rem - 2px);
+            background:
+                radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(212, 175, 55, 0.16), transparent 52%),
+                radial-gradient(circle at 50% 0%, rgba(182, 1, 1, 0.18), transparent 55%),
+                linear-gradient(165deg, #13151d 0%, #0b0c11 55%, #120f0c 100%);
+            overflow: hidden;
+        }
+
+        /* لمعة تمر على اللوحة بهدوء */
+        .honor-shimmer {
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(110deg, transparent 20%, rgba(246, 226, 165, 0.08) 50%, transparent 80%);
+            transform: skewX(-20deg);
+            animation: sheenSweep 6.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes sheenSweep {
+            0%, 60% { left: -120%; }
+            100% { left: 160%; }
+        }
+
+        /* زوايا زخرفية ذهبية للوحة الشكر */
+        .plaque-corner {
+            position: absolute;
+            width: 34px;
+            height: 34px;
+            border-color: rgba(212, 175, 55, 0.7);
+            pointer-events: none;
+        }
+        .plaque-corner.tl { top: 18px; left: 18px; border-top: 2px solid; border-left: 2px solid; }
+        .plaque-corner.tr { top: 18px; right: 18px; border-top: 2px solid; border-right: 2px solid; }
+        .plaque-corner.bl { bottom: 18px; left: 18px; border-bottom: 2px solid; border-left: 2px solid; }
+        .plaque-corner.br { bottom: 18px; right: 18px; border-bottom: 2px solid; border-right: 2px solid; }
+
+        /* ختم الشكر الذهبي الدائري */
+        .gold-seal {
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fff0b8, #d4af37 55%, #7c5c16 100%);
+            box-shadow:
+                0 0 0 4px rgba(212, 175, 55, 0.18),
+                0 0 28px rgba(212, 175, 55, 0.45),
+                inset 0 2px 6px rgba(255, 255, 255, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .gold-seal::before {
+            content: "";
+            position: absolute;
+            inset: 6px;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(30, 20, 5, 0.55);
+        }
+
+        /* حركة ظهور سلسة للعناصر عند التمرير */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-up.is-shown {
+            opacity: 1;
+            transform: translateY(0);
         }
     </style>
 </head>
-<body>
+<body class="antialiased selection:bg-red-700 selection:text-white">
 
+    <!-- شاشة التحميل -->
     <div id="preloader">
         <div class="loader-logo">CODE<span class="x-char">X</span></div>
+        <p class="mt-3 text-xs tracking-[0.35em] text-amber-300/70 uppercase">Press Forum</p>
     </div>
 
-    <header class="bg-white shadow-md sticky top-0 z-50 font-cairo">
+    <!-- الهيدر الزجاجي الفخم -->
+    <header class="bg-[#090a0f]/85 backdrop-blur-xl border-b border-white/10 sticky top-0 z-50">
         <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <div class="flex flex-col items-center justify-center">
-                    <h2 class="text-4xl md:text-5xl font-extrabold drop-shadow-md leading-tight font-serif">
-                        <span style="color: #000000;">Code</span><span style="color: #b60101;">X</span>
+            <div class="flex items-center justify-between h-20">
+                <!-- شعار CodeX News -->
+                <a href="index.html" class="flex flex-col items-center justify-center group">
+                    <h2 class="text-3xl md:text-4xl font-extrabold leading-none font-serif tracking-tight">
+                        <span class="text-white">Code</span><span style="color: #dc2626;" class="drop-shadow-[0_0_12px_rgba(220,38,38,0.6)]">X</span>
                     </h2>
-                    <p class="text-lg md:text-xl font-semibold text-black -mt-1">
+                    <p class="text-xs md:text-sm font-bold tracking-[0.25em] text-amber-300/90 uppercase -mt-0.5">
                         News
                     </p>
-                </div>
+                </a>
+
+                <!-- روابط الديسكتوب -->
                 <div class="hidden lg:block">
-                    <ul id="nav-links" class="flex items-center space-x-2">
-                        <li><a href="index.html" class="block px-3 py-2 text-gray-700 hover:text-red-700" data-page="آخر الأخبار">آخر الأخبار</a></li>
+                    <ul id="nav-links" class="flex items-center gap-1 text-sm">
+                        <li><a href="index.html" class="block px-3 py-2 text-zinc-300 hover:text-white transition" data-page="آخر الأخبار">آخر الأخبار</a></li>
 
                         <li class="relative group">
-                            <a href="News reports.html" class="px-3 py-2 text-gray-700 hover:text-red-700 font-semibold flex items-center" data-page="تقارير">
+                            <a href="News reports.html" class="px-3 py-2 text-zinc-300 hover:text-white font-semibold flex items-center gap-1 transition" data-page="تقارير">
                                 تقارير
-                                <svg class="w-4 h-4 mr-1 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                                 </svg>
                             </a>
-                            <div class="absolute right-0 w-48 bg-white rounded-md shadow-lg pt-3 pb-1 z-20 opacity-0 group-hover:opacity-100 invisible group-hover:visible transition duration-200">
-                                <a href="News Gain.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-700" data-page="تحقيقات">تحقيقات</a>
-                                <a href="News Analytics.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-700" data-page="تحليلات">تحليلات</a>
-                                <a href="News Opinion.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-700" data-page="مقالات رأي">مقالات رأي</a>
+                            <div class="absolute right-0 mt-1 w-48 bg-[#12141c] border border-white/10 rounded-xl shadow-2xl py-2 z-20 opacity-0 group-hover:opacity-100 invisible group-hover:visible transition duration-200">
+                                <a href="News Gain.html" class="block px-4 py-2 text-sm text-zinc-300 hover:bg-red-950/60 hover:text-white" data-page="تحقيقات">تحقيقات</a>
+                                <a href="News Analytics.html" class="block px-4 py-2 text-sm text-zinc-300 hover:bg-red-950/60 hover:text-white" data-page="تحليلات">تحليلات</a>
+                                <a href="News Opinion.html" class="block px-4 py-2 text-sm text-zinc-300 hover:bg-red-950/60 hover:text-white" data-page="مقالات رأي">مقالات رأي</a>
                             </div>
                         </li>
 
-                        <li><a href="News politics.html" class="px-3 py-2 text-gray-700 hover:text-red-700 font-semibold" data-page="سياسة">سياسة</a></li>
-                        <li><a href="News economy.html" class="px-3 py-2 text-gray-700 hover:text-red-700 font-semibold" data-page="اقتصاد">اقتصاد</a></li>
-                        <li><a href="News world.html" class="px-3 py-2 text-gray-700 hover:text-red-700 font-semibold" data-page="العالم">العالم</a></li>
-                        <li><a href="News send.html" class="px-3 py-2 text-gray-700 hover:text-red-700 font-semibold" data-page="رسالة">رسالة</a></li>
-                        <li><a href="gaza.html" class="px-3 py-2 text-gray-700 hover:text-red-700 font-semibold" data-page="غزة">غزة</a></li>
+                        <li><a href="News politics.html" class="px-3 py-2 text-zinc-300 hover:text-white font-semibold transition" data-page="سياسة">سياسة</a></li>
+                        <li><a href="News economy.html" class="px-3 py-2 text-zinc-300 hover:text-white font-semibold transition" data-page="اقتصاد">اقتصاد</a></li>
+                        <li><a href="News world.html" class="px-3 py-2 text-zinc-300 hover:text-white font-semibold transition" data-page="العالم">العالم</a></li>
+                        <li>
+                            <a href="News send.html" class="px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 font-bold transition" data-page="رسالة">
+                                رسالة
+                            </a>
+                        </li>
+                        <li><a href="gaza.html" class="px-3 py-2 text-zinc-300 hover:text-red-400 font-semibold transition" data-page="غزة">غزة</a></li>
+
                         <li class="relative group">
-                            <a href="News technology.html" class="px-3 py-2 text-gray-700 hover:text-red-700 font-semibold flex items-center" data-page="تكنولوجيا">
+                            <a href="News technology.html" class="px-3 py-2 text-zinc-300 hover:text-white font-semibold flex items-center gap-1 transition" data-page="تكنولوجيا">
                                 تكنولوجيا
-                                <svg class="w-4 h-4 mr-1 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                                 </svg>
                             </a>
-                            <div class="absolute right-0 w-48 bg-white rounded-md shadow-lg pt-3 pb-1 z-20 opacity-0 group-hover:opacity-100 invisible group-hover:visible transition duration-200">
-                                <a href="AI.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-700" data-page="الذكاء الاصطناعي">الذكاء الاصطناعي</a>
-                                <a href="Devices.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-700" data-page="أجهزة">أجهزة</a>
-                                <a href="Software.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-700" data-page="برمجيات">برمجيات</a>
+                            <div class="absolute right-0 mt-1 w-48 bg-[#12141c] border border-white/10 rounded-xl shadow-2xl py-2 z-20 opacity-0 group-hover:opacity-100 invisible group-hover:visible transition duration-200">
+                                <a href="AI.html" class="block px-4 py-2 text-sm text-zinc-300 hover:bg-red-950/60 hover:text-white" data-page="الذكاء الاصطناعي">الذكاء الاصطناعي</a>
+                                <a href="Devices.html" class="block px-4 py-2 text-sm text-zinc-300 hover:bg-red-950/60 hover:text-white" data-page="أجهزة">أجهزة</a>
+                                <a href="Software.html" class="block px-4 py-2 text-sm text-zinc-300 hover:bg-red-950/60 hover:text-white" data-page="برمجيات">برمجيات</a>
                             </div>
                         </li>
 
-                        <li><a href="News sports.html" class="px-3 py-2 text-gray-700 hover:text-red-700 font-semibold" data-page="رياضة">رياضة</a></li>
+                        <li><a href="News sports.html" class="px-3 py-2 text-zinc-300 hover:text-white font-semibold transition" data-page="رياضة">رياضة</a></li>
                     </ul>
                 </div>
 
+                <!-- زر قائمة الموبايل -->
                 <div class="lg:hidden">
-                    <button id="mobile-menu-button" class="text-gray-700 hover:text-red-700 focus:outline-none">
+                    <button id="mobile-menu-button" class="p-2 rounded-lg border border-white/15 text-zinc-200 hover:border-amber-400/60 hover:text-amber-300 transition focus:outline-none" aria-label="القائمة">
                         <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
                         </svg>
@@ -95,87 +342,365 @@
                 </div>
             </div>
 
-            <div id="mobile-menu" class="hidden lg:hidden pb-4">
-                <ul id="mobile-nav-links" class="flex flex-col space-y-2 mt-2">
-                    <li><a href="index.html" class="block px-3 py-2 text-gray-700 hover:text-red-700" data-page="آخر الأخبار">آخر الأخبار</a></li>
-                    <li><a href="News reports.html" class="block px-3 py-2 text-gray-700 hover:text-red-700" data-page="تقارير">تقارير</a></li>
-                    <li><a href="News politics.html" class="block px-3 py-2 text-gray-700 hover:text-red-700" data-page="سياسة">سياسة</a></li>
-                    <li><a href="News economy.html" class="block px-3 py-2 text-gray-700 hover:text-red-700" data-page="اقتصاد">اقتصاد</a></li>
-                    <li><a href="News world.html" class="block px-3 py-2 text-gray-700 hover:text-red-700" data-page="العالم">العالم</a></li>
-                    <li><a href="News send.html" class="px-3 py-2 text-gray-700 hover:text-red-700 font-semibold" data-page="رسالة">رسالة</a></li>
-                        <li><a href="gaza.html" class="px-3 py-2 text-gray-700 hover:text-red-700 font-semibold" data-page="غزة">غزة</a></li>
-                    <li><a href="News technology.html" class="block px-3 py-2 text-gray-700 hover:text-red-700" data-page="تكنولوجيا">تكنولوجيا</a></li>
-                    <li><a href="News sports.html" class="block px-3 py-2 text-gray-700 hover:text-red-700" data-page="رياضة">رياضة</a></li>
+            <!-- قائمة الموبايل -->
+            <div id="mobile-menu" class="hidden lg:hidden pb-5 border-t border-white/10">
+                <ul id="mobile-nav-links" class="flex flex-col gap-1 mt-3 text-sm">
+                    <li><a href="index.html" class="block px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-white/5 hover:text-white" data-page="آخر الأخبار">آخر الأخبار</a></li>
+                    <li><a href="News reports.html" class="block px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-white/5 hover:text-white" data-page="تقارير">تقارير</a></li>
+                    <li><a href="News politics.html" class="block px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-white/5 hover:text-white" data-page="سياسة">سياسة</a></li>
+                    <li><a href="News economy.html" class="block px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-white/5 hover:text-white" data-page="اقتصاد">اقتصاد</a></li>
+                    <li><a href="News world.html" class="block px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-white/5 hover:text-white" data-page="العالم">العالم</a></li>
+                    <li><a href="News send.html" class="block px-3 py-2.5 rounded-lg bg-amber-500/15 text-amber-300 font-bold" data-page="رسالة">رسالة</a></li>
+                    <li><a href="gaza.html" class="block px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-white/5 hover:text-red-400 font-semibold" data-page="غزة">غزة</a></li>
+                    <li><a href="News technology.html" class="block px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-white/5 hover:text-white" data-page="تكنولوجيا">تكنولوجيا</a></li>
+                    <li><a href="News sports.html" class="block px-3 py-2.5 rounded-lg text-zinc-300 hover:bg-white/5 hover:text-white" data-page="رياضة">رياضة</a></li>
                 </ul>
             </div>
         </nav>
     </header>
 
     <main>
-        <section class="hero-section">
-            <div class="hero-overlay"></div>
-            <div class="hero-content animate-on-load">
-                <h1>كوديكس نيوز</h1>
-                <p id="typing-slogan"></p>
+
+        <!-- 1. قسم الهيرو الافتتاحي (Hero Section) -->
+        <section class="hero-section relative min-h-[78vh] flex items-center justify-center px-4 py-24 overflow-hidden">
+            <div class="hero-overlay absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(182,1,1,0.18)_0%,rgba(7,8,11,0.92)_70%)] pointer-events-none"></div>
+
+            <!-- دوائر ضوئية خافتة في الخلفية -->
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full border border-amber-400/10 pointer-events-none"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[780px] rounded-full border border-white/[0.04] pointer-events-none"></div>
+
+            <div class="hero-content animate-on-load relative z-10 max-w-4xl mx-auto text-center">
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-amber-400/30 text-amber-300 text-xs sm:text-sm font-semibold tracking-wide mb-7">
+                    <i class="fas fa-feather-pointed text-amber-400"></i>
+                    <span>بيان رسمي من المنتدى الصحفي</span>
+                </div>
+
+                <h1 class="font-amiri text-5xl sm:text-7xl md:text-8xl font-bold text-white tracking-tight leading-tight drop-shadow-[0_10px_30px_rgba(0,0,0,0.8)]">
+                    كوديكس <span class="gold-text">نيوز</span>
+                </h1>
+
+                <div class="mt-6 h-10 flex items-center justify-center">
+                    <p id="typing-slogan" class="text-lg sm:text-2xl text-zinc-300 font-semibold tracking-wide"></p>
+                </div>
+
+                <!-- فاصل زخرفي -->
+                <div class="mt-10 flex items-center justify-center gap-4">
+                    <span class="w-16 sm:w-28 h-[1px] bg-gradient-to-l from-amber-400/80 to-transparent"></span>
+                    <i class="fas fa-diamond text-amber-400 text-xs"></i>
+                    <span class="w-16 sm:w-28 h-[1px] bg-gradient-to-r from-amber-400/80 to-transparent"></span>
+                </div>
+
+                <a href="#tribute-president" class="mt-10 inline-flex items-center gap-2 text-xs text-zinc-400 hover:text-amber-300 transition">
+                    <span>تصفح الرسالة الكاملة</span>
+                    <i class="fas fa-chevron-down animate-bounce"></i>
+                </a>
             </div>
         </section>
 
-<section class="tribute-section container">
-    <div class="president-image-placeholder animate-on-scroll">
-        <img src="sisi.webp" alt="صورة الرئيس عبد الفتاح السيسي">
-    </div>
-    <h2 class="president-caption animate-on-scroll">فخامة السيد الرئيس عبد الفتاح السيسي</h2>
-    <p class="tribute-text animate-on-scroll">
-        نتقدم بخالص الشكر والتقدير لفخامة السيد الرئيس عبد الفتاح السيسي، على ما تم تحقيقه في عهده من نهضة حقيقية واهتمام راقٍ بمجال البرمجة والتقنية داخل جمهورية مصر العربية. لقد أصبحنا نخطو بثبات نحو المستقبل الرقمي بثقة وإرادة.
-    </p>
-</section>
+        <!-- 2. قسم التحية والتقدير لفخامة الرئيس -->
+        <section id="tribute-president" class="tribute-section py-20 px-4 sm:px-6 lg:px-8 relative">
+            <div class="container mx-auto max-w-5xl reveal-up">
+                <div class="relative rounded-3xl bg-gradient-to-b from-[#131620] to-[#0b0d13] border border-white/10 p-8 sm:p-12 md:p-14 shadow-2xl overflow-hidden">
+                    <!-- شريط رمزي رفيع بألوان علم مصر في الأعلى -->
+                    <div class="absolute top-0 left-0 right-0 h-1 flex">
+                        <div class="w-1/3 bg-[#ce1126]"></div>
+                        <div class="w-1/3 bg-white"></div>
+                        <div class="w-1/3 bg-black"></div>
+                    </div>
 
-        <section class="newspaper-section">
-            <div class="container">
-                <h1 class="newspaper-header animate-on-scroll">CODE<span class="x-char pulse-animation">X</span> NEWS</h1>
-                <div class="press-statement animate-on-scroll">
-                    <p>
-                        في كوديكس نيوز، نحن لا نبحث عن الصدى بل عن الحقيقة.
-                        <br>
-                        نعمل على تقديم المعلومات الموثوقة والمصادر الأصيلة فقط.
-                    </p>
-                    <div class="slogan">
-                        WE BRING ONLY THE FACTS
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+                        <!-- صورة فخامة الرئيس -->
+                        <div class="md:col-span-5 flex justify-center">
+                            <div class="president-image-placeholder animate-on-scroll presidential-frame w-64 sm:w-72 md:w-full max-w-[300px]">
+                                <div class="overflow-hidden rounded-2xl bg-black aspect-[4/5]">
+                                    <img src="sisi.webp" alt="صورة الرئيس عبد الفتاح السيسي" class="w-full h-full object-cover object-top hover:scale-105 transition duration-700">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- نص التقدير -->
+                        <div class="md:col-span-7 text-center md:text-right">
+                            <span class="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-amber-400 uppercase mb-3">
+                                <i class="fas fa-landmark"></i>
+                                <span>تحية إجلال وتقدير</span>
+                            </span>
+
+                            <h2 class="president-caption animate-on-scroll font-amiri text-3xl sm:text-4xl font-bold text-white leading-snug mb-5">
+                                فخامة السيد الرئيس <span class="gold-text">عبد الفتاح السيسي</span>
+                            </h2>
+
+                            <div class="w-20 h-0.5 bg-gradient-to-l from-amber-400 to-red-600 mb-6 mx-auto md:mx-0"></div>
+
+                            <p class="tribute-text animate-on-scroll text-zinc-300 text-base sm:text-lg leading-loose">
+                                نتقدم بخالص الشكر والتقدير لفخامة السيد الرئيس عبد الفتاح السيسي، على ما تم تحقيقه في عهده من نهضة حقيقية واهتمام راقٍ بمجال البرمجة والتقنية داخل جمهورية مصر العربية. لقد أصبحنا نخطو بثبات نحو المستقبل الرقمي بثقة وإرادة.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="editor-tribute container">
-            <div class="tribute-card animate-on-scroll">
-                <h3>رسالة شكر وتقدير</h3>
-                <p>
-                    نتوجه بجزيل الشكر والعرفان للسيد <strong>فيوتشر</strong>، المدير التنفيذي ورئيس التحرير في كوديكس نيوز، على جهوده المستمرة في قيادة مسيرة الصحافة الواعية، ودوره الكبير في ترسيخ مبادئ الشفافية والابتكار.
-                </p>
+        <!-- 3. قسم الميثاق الصحفي (Newspaper Statement) -->
+        <section class="newspaper-section py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+            <!-- علامة مائية ضخمة في الخلفية -->
+            <div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center opacity-[0.03]">
+                <span class="font-cinzel text-[12rem] sm:text-[18rem] font-extrabold tracking-widest text-white">CODEX</span>
+            </div>
+
+            <div class="container mx-auto max-w-4xl text-center relative z-10 reveal-up">
+                <div class="inline-block border-y border-white/15 py-2 px-6 mb-6 text-xs tracking-[0.3em] text-zinc-400 uppercase">
+                    الميثاق التحريري والرسالة
+                </div>
+
+                <h1 class="newspaper-header animate-on-scroll font-cinzel text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-wider text-white mb-8">
+                    CODE<span class="x-char pulse-animation">X</span> NEWS
+                </h1>
+
+                <div class="press-statement animate-on-scroll bg-white/[0.02] border border-white/10 rounded-2xl p-8 sm:p-12 backdrop-blur-sm">
+                    <i class="fas fa-quote-right text-red-600/70 text-3xl mb-4 block"></i>
+                    <p class="font-amiri text-2xl sm:text-3xl text-zinc-100 leading-relaxed">
+                        في كوديكس نيوز، نحن لا نبحث عن الصدى بل عن <span class="text-white font-bold underline decoration-red-600 underline-offset-8">الحقيقة</span>.
+                        <br>
+                        نعمل على تقديم المعلومات الموثوقة والمصادر الأصيلة فقط.
+                    </p>
+
+                    <div class="mt-9 pt-7 border-t border-white/10">
+                        <div class="slogan inline-flex items-center gap-3 font-cinzel text-sm sm:text-base font-extrabold tracking-[0.28em] text-amber-300 bg-amber-500/10 border border-amber-400/30 px-6 py-3 rounded-full">
+                            <span class="w-2 h-2 rounded-full bg-red-600"></span>
+                            WE BRING ONLY THE FACTS
+                            <span class="w-2 h-2 rounded-full bg-red-600"></span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <section class="final-words-section">
-            <div class="container animate-on-scroll">
-                <h2>كوديكس ليست جريدة فقط، بل شركة معلوماتية عملاقة.</h2>
-                <p>لدينا عدة مواقع متخصصة، وهذا واحد منها.</p>
+        <!-- =========================================================
+             4. القسم المميز والمبهر: رسالة الشكر والتقدير (السيد فيوتشر)
+             ========================================================= -->
+        <section class="editor-tribute py-24 px-4 sm:px-6 lg:px-8 relative">
+            <!-- هالة خلفية دافئة خلف لوحة التكريم -->
+            <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-3xl h-80 bg-amber-500/10 blur-[120px] rounded-full"></div>
+
+            <div class="container mx-auto max-w-4xl reveal-up">
+                <div class="honor-plaque-wrapper" id="honor-plaque">
+                    <div class="tribute-card animate-on-scroll honor-plaque-inner px-6 py-12 sm:px-14 sm:py-16 text-center">
+                        <!-- طبقة اللمعان المتحركة -->
+                        <div class="honor-shimmer"></div>
+
+                        <!-- الزوايا الزخرفية الذهبية -->
+                        <span class="plaque-corner tl"></span>
+                        <span class="plaque-corner tr"></span>
+                        <span class="plaque-corner bl"></span>
+                        <span class="plaque-corner br"></span>
+
+                        <!-- الشارة العلوية + التاج/الوسام -->
+                        <div class="relative z-10 flex flex-col items-center">
+                            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-amber-300/20 to-amber-700/10 border border-amber-400/50 flex items-center justify-center mb-5 shadow-[0_0_30px_rgba(212,175,55,0.3)]">
+                                <i class="fas fa-award text-3xl gold-text"></i>
+                            </div>
+
+                            <span class="text-xs sm:text-sm font-bold tracking-[0.22em] text-amber-300/90 uppercase mb-3">
+                                وثيقة عرفان ووسام قيادة
+                            </span>
+
+                            <h3 class="font-amiri text-4xl sm:text-5xl md:text-6xl font-bold gold-text leading-tight">
+                                رسالة شكر وتقدير
+                            </h3>
+
+                            <!-- فاصل ذهبي مزخرف -->
+                            <div class="flex items-center justify-center gap-3 my-7 w-full max-w-sm">
+                                <span class="h-[1px] flex-1 bg-gradient-to-l from-amber-400 to-transparent"></span>
+                                <i class="fas fa-star text-[10px] text-amber-400"></i>
+                                <i class="fas fa-star text-sm text-amber-300"></i>
+                                <i class="fas fa-star text-[10px] text-amber-400"></i>
+                                <span class="h-[1px] flex-1 bg-gradient-to-r from-amber-400 to-transparent"></span>
+                            </div>
+
+                            <!-- بطاقة الاسم والمنصب البارزة -->
+                            <div class="mb-8 px-6 sm:px-10 py-4 rounded-2xl bg-gradient-to-r from-amber-500/[0.04] via-amber-400/[0.14] to-amber-500/[0.04] border border-amber-400/35 shadow-inner">
+                                <div class="text-xs text-amber-200/80 mb-1">مُهداة بكل فخر واعتزاز إلى</div>
+                                <div class="font-amiri text-3xl sm:text-4xl font-bold text-white tracking-wide">
+                                    السيد <span class="gold-text">فيوتشر</span>
+                                </div>
+                                <div class="mt-2 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-amber-200/90">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                                    <span>المدير التنفيذي ورئيس التحرير في كوديكس نيوز</span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                                </div>
+                            </div>
+
+                            <!-- نص رسالة الشكر -->
+                            <div class="relative max-w-2xl mx-auto px-2 sm:px-6">
+                                <p class="font-amiri text-xl sm:text-2xl md:text-[1.7rem] text-zinc-100 leading-[2.1] font-normal">
+                                    «نتوجه بجزيل الشكر والعرفان للسيد
+                                    <strong class="gold-text font-bold">فيوتشر</strong>،
+                                    المدير التنفيذي ورئيس التحرير في كوديكس نيوز، على جهوده المستمرة في قيادة مسيرة الصحافة الواعية، ودوره الكبير في ترسيخ مبادئ الشفافية والابتكار.»
+                                </p>
+                            </div>
+
+                            <!-- أسفل اللوحة: التوقيع والختم الذهبي البارز -->
+                            <div class="mt-10 pt-8 border-t border-amber-400/20 w-full max-w-2xl flex flex-col sm:flex-row items-center justify-between gap-6">
+                                <div class="text-center sm:text-right">
+                                    <div class="text-xs text-zinc-400 mb-1">صادرة عن</div>
+                                    <div class="font-amiri text-xl font-bold text-amber-200">المنتدى الصحفي وأسرة التحرير</div>
+                                    <div class="text-xs text-zinc-500 font-cinzel tracking-widest mt-0.5">CODEX NEWS CORP</div>
+                                </div>
+
+                                <!-- الختم الذهبي -->
+                                <div class="gold-seal shrink-0 select-none" aria-label="ختم التقدير الذهبي">
+                                    <div class="text-center leading-tight text-[#231704]">
+                                        <i class="fas fa-crown text-sm mb-0.5 block"></i>
+                                        <span class="font-cinzel text-[9px] font-extrabold tracking-widest block">CODEX</span>
+                                        <span class="text-[9px] font-black block">تقدير خاص</span>
+                                    </div>
+                                </div>
+
+                                <div class="text-center sm:text-left">
+                                    <div class="text-xs text-zinc-400 mb-1">التصنيف</div>
+                                    <div class="inline-flex items-center gap-1.5 text-sm font-bold text-white">
+                                        <i class="fas fa-shield-halved text-red-500"></i>
+                                        <span>قيادة وريادة إعلامية</span>
+                                    </div>
+                                    <div class="text-xs text-amber-400/80 mt-0.5">الشفافية • الابتكار</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
+
+        <!-- 5. قسم الكلمة الختامية (الشركة المعلوماتية) -->
+        <section class="final-words-section py-20 px-4 sm:px-6 lg:px-8">
+            <div class="container mx-auto max-w-5xl reveal-up">
+                <div class="animate-on-scroll relative rounded-3xl bg-gradient-to-l from-[#1a090d] via-[#11131a] to-[#0d0f16] border border-red-900/40 p-10 sm:p-14 text-center overflow-hidden shadow-2xl">
+                    <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-red-700/15 blur-3xl rounded-full pointer-events-none"></div>
+                    <div class="absolute -right-16 -top-16 w-64 h-64 bg-amber-500/10 blur-3xl rounded-full pointer-events-none"></div>
+
+                    <div class="relative z-10">
+                        <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-red-600/15 border border-red-500/30 text-red-400 text-xs font-bold mb-5">
+                            <i class="fas fa-network-wired"></i>
+                            <span>منظومة كوديكس الرقمية</span>
+                        </span>
+
+                        <h2 class="font-amiri text-3xl sm:text-5xl font-bold text-white leading-snug mb-4">
+                            كوديكس ليست جريدة فقط، بل <span class="text-red-500">شركة معلوماتية عملاقة</span>.
+                        </h2>
+
+                        <p class="text-zinc-300 text-lg sm:text-xl max-w-2xl mx-auto">
+                            لدينا عدة مواقع متخصصة، وهذا واحد منها.
+                        </p>
+
+                        <div class="mt-8">
+                            <a href="https://almost8bl.github.io/CodeX.-/" class="inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#990101] to-[#dc2626] hover:from-[#b60101] hover:to-[#ef4444] text-white font-bold text-sm sm:text-base shadow-[0_10px_30px_rgba(182,1,1,0.45)] transition transform hover:-translate-y-0.5">
+                                <span>استكشف الموقع الرسمي لشركة كوديكس</span>
+                                <i class="fas fa-arrow-left"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
-    <footer id="main-footer">
-        <div class="social-links">
-            <a href="https://www.youtube.com/@CodeX-dev-eazy">YouTube</a>
-            <a href="https://discord.gg/QQAEpsnKZF">Discord</a>
-            <a href="https://x.com/CodeXdeveazy">X (Twitter)</a>
-        </div>
-        <div class="footer-actions">
-            <a href="https://almost8bl.github.io/CodeX.-/" class="back-to-home-button">الموقع الرسمي</a>
-        </div>
-        <div class="copyright">
-            © 2025 CodeX News Corp. All Rights Reserved.
+    <!-- الفوتر -->
+    <footer id="main-footer" class="bg-[#050608] border-t border-white/10 pt-12 pb-8 mt-8">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-8 border-b border-white/10">
+                <div class="text-center md:text-right">
+                    <div class="font-serif text-3xl font-extrabold">
+                        <span class="text-white">Code</span><span class="text-red-600">X</span>
+                        <span class="text-xs font-cairo tracking-widest text-amber-300/80 uppercase mr-1">News</span>
+                    </div>
+                    <p class="text-xs text-zinc-500 mt-2">الحقيقة من مصادرها الأصيلة — المنتدى الصحفي</p>
+                </div>
+
+                <div class="social-links flex flex-wrap items-center justify-center gap-3 text-sm font-semibold">
+                    <a href="https://www.youtube.com/@CodeX-dev-eazy" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-zinc-300 hover:border-red-600/60 hover:text-white transition">
+                        <i class="fab fa-youtube text-red-500"></i> YouTube
+                    </a>
+                    <a href="https://discord.gg/QQAEpsnKZF" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-zinc-300 hover:border-indigo-500/60 hover:text-white transition">
+                        <i class="fab fa-discord text-indigo-400"></i> Discord
+                    </a>
+                    <a href="https://x.com/CodeXdeveazy" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-zinc-300 hover:border-amber-400/60 hover:text-white transition">
+                        <i class="fab fa-x-twitter text-white"></i> X (Twitter)
+                    </a>
+                </div>
+
+                <div class="footer-actions">
+                    <a href="https://almost8bl.github.io/CodeX.-/" class="back-to-home-button inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-amber-400/40 text-amber-300 hover:bg-amber-400 hover:text-black text-sm font-bold transition">
+                        <i class="fas fa-globe"></i>
+                        <span>الموقع الرسمي</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="copyright text-center text-xs text-zinc-500 pt-6">
+                © 2025 CodeX News Corp. All Rights Reserved.
+            </div>
         </div>
     </footer>
+
+    <!-- سكريبت التأثيرات التفاعلية (متوافق مع News send.js) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. إخفاء شاشة التحميل بسلاسة كـ Fallback حتى لا تعلق
+            const preloader = document.getElementById('preloader');
+            if (preloader) {
+                window.addEventListener('load', () => {
+                    setTimeout(() => preloader.classList.add('preloader-done'), 450);
+                });
+                setTimeout(() => preloader.classList.add('preloader-done'), 1800);
+            }
+
+            // 2. نص بديل في حالة عدم كتابة News send.js داخل #typing-slogan
+            const sloganEl = document.getElementById('typing-slogan');
+            if (sloganEl) {
+                setTimeout(() => {
+                    if (!sloganEl.textContent.trim()) {
+                        const fallbackText = 'ننقل الحقيقة فقط.. برؤية رقمية وصحافة واعية';
+                        let i = 0;
+                        const typer = setInterval(() => {
+                            sloganEl.textContent += fallbackText.charAt(i);
+                            i++;
+                            if (i >= fallbackText.length) clearInterval(typer);
+                        }, 45);
+                    }
+                }, 1200);
+            }
+
+            // 3. ظهور الأقسام بسلاسة أثناء التمرير
+            const revealEls = document.querySelectorAll('.reveal-up');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-shown');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+                revealEls.forEach(el => observer.observe(el));
+            } else {
+                revealEls.forEach(el => el.classList.add('is-shown'));
+            }
+
+            // 4. إضاءة ذهبية تفاعلية تتبع الماوس داخل لوحة الشكر والتقدير
+            const plaque = document.getElementById('honor-plaque');
+            const plaqueInner = plaque ? plaque.querySelector('.honor-plaque-inner') : null;
+            if (plaque && plaqueInner) {
+                plaque.addEventListener('mousemove', (e) => {
+                    const rect = plaque.getBoundingClientRect();
+                    const x = ((e.clientX - rect.left) / rect.width) * 100;
+                    const y = ((e.clientY - rect.top) / rect.height) * 100;
+                    plaqueInner.style.setProperty('--mx', `${x}%`);
+                    plaqueInner.style.setProperty('--my', `${y}%`);
+                });
+            }
+        });
+    </script>
 
     <script src="News send.js"></script>
 </body>
