@@ -1,1 +1,395 @@
-function _0x198d(){const _0x565ca4=['Reports\x20data\x20fetched\x20successfully.\x20Total\x20reports:','News\x20Opinion.html','substring','click','.\x20Details:\x20','text','</p>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>','Received\x20an\x20empty\x20or\x20invalid\x20response\x20from\x20the\x20server.','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22blood-drip-container\x22\x20aria-hidden=\x22true\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22blood-drip\x22></div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22blood-drip\x22></div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22blood-drip\x22></div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22blood-drip\x22></div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22blood-drip\x22></div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22blood-drip\x22></div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22blood-drip\x22></div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22blood-drip\x22></div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22mt-10\x20pt-6\x20border-t\x20border-gray-200\x20text-center\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<h2\x20class=\x22text-xl\x20font-semibold\x20text-gray-700\x20mb-4\x22>وثائقي\x20عن\x20غزة:</h2>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20id=\x22gaza-report-video-placeholder\x22\x20class=\x22aspect-video\x20w-full\x20max-w-2xl\x20mx-auto\x20rounded-lg\x20overflow-hidden\x20shadow-lg\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<iframe\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20src=\x22','\x22\x20class=\x22w-full\x20h-auto\x20','Attempting\x20to\x20display\x20report\x20with\x20ID:','border-green-600\x20bg-green-50\x20text-green-800','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<button\x20class=\x22news-item\x20block\x20w-full\x20text-right\x20p-3\x20my-1\x20rounded-lg\x20hover:bg-gray-100\x20focus:outline-none\x20focus:ring-2\x20focus:ring-blue-500\x20transition-colors\x20duration-200\x22\x20data-id=\x22','9273420hjCxwr','غير\x20محدد','imageUrl','\x20not\x20found\x20in\x20reports\x20data.','mobile-menu','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20','title','dataset','JSON\x20data\x20does\x20not\x20contain\x20a\x20\x27reports\x27\x20array\x20as\x20expected.','category','company','warn','\x22\x20alt=\x22','error','source','.\x20Response:\x20','summary','</p>','tags','https://www.youtube.com/embed/F6dcNv_Clts?si=YRBGAzgxwHz7Z8sk','map','some','toggle','إيجابي','\x22\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20title=\x22YouTube\x20video\x20player\x22\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20frameborder=\x220\x22\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20allow=\x22accelerometer;\x20autoplay;\x20clipboard-write;\x20encrypted-media;\x20gyroscope;\x20picture-in-picture;\x20web-share\x22\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20referrerpolicy=\x22strict-origin-when-cross-origin\x22\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20allowfullscreen\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20class=\x22w-full\x20h-full\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</iframe>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>','fa-lightbulb','Politics_Egypt_Israel_Relations_2025_07_23_03','text-red-700','href','21563028bPwsRy','getElementById','\x20border-t-4\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<h3\x20class=\x22text-2xl\x20font-extrabold\x20mb-3\x20flex\x20items-center\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<i\x20class=\x22fas\x20','length','bg-white','نقدي','7623256LvPrOD','date','</strong>.</p>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>','push','News\x20Gain.html','classList','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22report-body\x20text-gray-800\x20leading-relaxed\x20text-lg\x20prose\x20lg:prose-lg\x20max-w-none\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20','\x20mr-3\x22></i>\x20','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</h3>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<p\x20class=\x22leading-relaxed\x20text-lg\x22>','mobile-nav-links','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22mt-10\x20pt-6\x20border-t\x20border-gray-200\x20text-center\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<h2\x20class=\x22text-xl\x20font-semibold\x20text-gray-700\x20mb-4\x22>وثائقي:\x20فضح\x20المشروع\x20الصهيوني:</h2>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20id=\x22zionist-expose-video-placeholder\x22\x20class=\x22aspect-video\x20w-full\x20max-w-2xl\x20mx-auto\x20rounded-lg\x20overflow-hidden\x20shadow-lg\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<iframe\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20src=\x22','</strong></span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20','720685XNcPhF','statusText','\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20','3513850yZkPPC','<span\x20class=\x22inline-block\x20bg-indigo-100\x20text-indigo-800\x20text-sm\x20px-4\x20py-2\x20rounded-full\x20m-1\x20hover:bg-indigo-200\x20transition-colors\x20duration-200\x20shadow-sm\x22>','مكتبة\x20\x27marked.js\x27\x20غير\x20موجودة\x20أو\x20لم\x20يتم\x20تحميلها\x20بشكل\x20صحيح.\x20سيتم\x20عرض\x20المحتوى\x20كنص\x20عادي.','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22report-tags\x20mt-10\x20pt-6\x20border-t\x20border-gray-200\x20text-center\x20md:text-right\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<span\x20class=\x22font-semibold\x20text-gray-700\x20ml-3\x20text-lg\x22>الوسوم:</span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20','querySelectorAll','reports','isArray','https://www.youtube.com/embed/f0oy-NicIgE?si=1FLa9M51uGtMlJSq','<span\x20class=\x22ml-4\x20flex\x20items-center\x22><i\x20class=\x22fas\x20fa-bookmark\x20text-blue-500\x20mr-2\x22></i>\x20المصدر:\x20<strong\x20class=\x22text-gray-800\x22>','</strong></span>','</strong></span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<span\x20class=\x22ml-4\x20flex\x20items-center\x22><i\x20class=\x22fas\x20fa-calendar-alt\x20text-blue-500\x20mr-2\x22></i>\x20التاريخ:\x20<strong\x20class=\x22text-gray-800\x20mr-1\x22>','لا\x20يوجد\x20محتوى\x20لهذا\x20التقرير.','border-red-600\x20bg-red-50\x20text-red-800','</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22text-sm\x20text-gray-600\x20**title**\x22>','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22placeholder\x20text-center\x20text-gray-600\x20p-8\x20bg-yellow-50\x20rounded-lg\x20shadow-md\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<h2\x20class=\x22text-3xl\x20font-bold\x20mb-3\x22>التقرير\x20غير\x20موجود!</h2>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<p\x20class=\x22text-lg\x20text-gray-700\x22>عذراً،\x20لم\x20نتمكن\x20من\x20العثور\x20على\x20التقرير\x20المطلوب\x20بمعرف:\x20<strong>','content','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22placeholder\x20text-center\x20text-red-600\x20p-8\x20bg-red-50\x20rounded-lg\x20shadow-md\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<h2\x20class=\x22text-3xl\x20font-bold\x20mb-3\x22>عفواً،\x20حدث\x20خطأ!</h2>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<p\x20class=\x22text-lg\x20text-gray-700\x22>فشل\x20تحميل\x20سجلات\x20التقارير.\x20يرجى\x20التحقق\x20من\x20اتصالك\x20بالإنترنت\x20والمحاولة\x20لاحقاً.</p>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<p\x20class=\x22text-sm\x20mt-4\x20text-red-500\x22>تفاصيل\x20فنية:\x20','reports-list-nav','text-gray-800','238596tTZbhA','codexNewsOpinion','text-white','<div\x20class=\x22text-center\x20text-gray-500\x20py-4\x20px-2\x22><p\x20class=\x22text-lg\x22>لا\x20توجد\x20تقارير\x20متوفرة\x20في\x20القائمة\x20الجانبية.</p></div>','remove','join','font-semibold','max-h-[40rem]\x20md:max-h-[48rem]','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22mt-10\x20pt-6\x20border-t\x20border-gray-200\x20text-center\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<h2\x20class=\x22text-xl\x20font-semibold\x20text-gray-700\x20mb-4\x22>وثائقي:\x20تاريخ\x20فلسطين\x20من\x20النكبة\x20إلى\x20اليوم:</h2>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20id=\x22palestine-history-video-placeholder\x22\x20class=\x22aspect-video\x20w-full\x20max-w-2xl\x20mx-auto\x20rounded-lg\x20overflow-hidden\x20shadow-lg\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<iframe\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20src=\x22','https://www.youtube.com/embed/wgunTYFrtec?si=v_6jZXVbOU_EXhco','fa-thumbs-down','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22mt-10\x20pt-6\x20border-t\x20border-gray-200\x20text-center\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<h2\x20class=\x22text-xl\x20font-semibold\x20text-gray-700\x20mb-4\x22>وثائقي\x20عن\x20طوفان\x20الأقصى:</h2>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20id=\x22alaqsa-flood-report-video-placeholder\x22\x20class=\x22aspect-video\x20w-full\x20max-w-2xl\x20mx-auto\x20rounded-lg\x20overflow-hidden\x20shadow-lg\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<iframe\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20src=\x22','<img\x20src=\x22','بلا\x20عنوان','DOMContentLoaded','fullTitle','2OkHASL','closest','forEach','trim','Initialization\x20Error:','Network\x20response\x20was\x20not\x20ok:\x20','https://www.youtube.com/embed/2v4gWWc_gOU?si=XcbGH_jHQ0S2BNL1','getAttribute','lastIndexOf','target','log','add','find','blood-stained-background','.news-item','includes','.title','location','parse','record','Report\x20found:','Politics_Gaza_Crisis_2025_07_23_01','No\x20additional\x20details.','Devices.html','main-content','text-gray-200','bg-blue-500','Politics_Egypt_Sinai_2025_07_23_02','status','addEventListener','8cjQtSi','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22report-detail-container\x20bg-white\x20p-8\x20md:p-10\x20rounded-xl\x20shadow-2xl\x20relative\x20overflow-hidden\x20','fa-thumbs-up','type','message','text-gray-700','صورة\x20التقرير','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>','\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22font-bold\x20text-gray-800\x20**company**\x22>','split','max-h-96','hidden','pathname','</span>','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22gaza-message-container\x20mt-12\x20p-8\x20bg-gray-900\x20text-white\x20rounded-lg\x20shadow-lg\x20text-center\x20relative\x20overflow-hidden\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22absolute\x20inset-0\x20z-0\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22absolute\x20inset-0\x20flex\x20items-center\x20justify-center\x20pointer-events-none\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<span\x20class=\x22text-8xl\x20font-extrabold\x20opacity-20\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<span\x20class=\x22text-black\x20inline-block\x20px-1\x22>الحر</span><span\x20class=\x22bg-red-700\x20inline-block\x20px-1\x22>و</span><span\x20class=\x22bg-green-700\x20inline-block\x20px-1\x22>ب</span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22relative\x20z-10\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<h3\x20class=\x22text-4xl\x20font-extrabold\x20mb-4\x20flex\x20items-center\x20justify-between\x20w-full\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<span\x20class=\x22text-red-700\x20order-1\x22>تتضامن\x20مع\x20غزة</span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<span\x20class=\x22order-2\x22>CODEX\x20NEWS</span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</h3>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<p\x20class=\x22text-xl\x20leading-relaxed\x20font-semibold\x20text-gray-200\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20تتقدم\x20كوديكس\x20بخالص\x20التعازي\x20لأهلنا\x20في\x20غزة،\x20وتؤكد\x20التزامها\x20الكامل\x20ببذل\x20كل\x20ما\x20في\x20وسعها\x20لدعم\x20صمودهم\x20والوقوف\x20إلى\x20جانبهم\x20في\x20هذه\x20المحنة\x20الإنسانية.\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</p>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20','\x20\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20','hashchange','AI.html','undefined','querySelector','nav-links','...','\x0a\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20','border-blue-600\x20bg-blue-50\x20text-blue-800','3297696UxtOoX','active','font-extrabold','Politics_AlAqsaFlood_Operation_2025_07_23_02','innerHTML','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22mt-8\x20p-6\x20rounded-lg\x20shadow-inner\x20'];_0x198d=function(){return _0x565ca4;};return _0x198d();}function _0x21e0(_0x312273,_0x4f48ea){const _0x198df0=_0x198d();return _0x21e0=function(_0x21e0c9,_0x3e1ecd){_0x21e0c9=_0x21e0c9-0x108;let _0x55b817=_0x198df0[_0x21e0c9];return _0x55b817;},_0x21e0(_0x312273,_0x4f48ea);}const _0x30f3bb=_0x21e0;(function(_0x6d5425,_0x5f4ed8){const _0x1121df=_0x21e0,_0x1e12e8=_0x6d5425();while(!![]){try{const _0x2f2d91=-parseInt(_0x1121df(0x122))/0x1*(-parseInt(_0x1121df(0x111))/0x2)+-parseInt(_0x1121df(0x158))/0x3+parseInt(_0x1121df(0x140))/0x4*(-parseInt(_0x1121df(0x19e))/0x5)+parseInt(_0x1121df(0x16c))/0x6+parseInt(_0x1121df(0x19b))/0x7+-parseInt(_0x1121df(0x18f))/0x8+parseInt(_0x1121df(0x189))/0x9;if(_0x2f2d91===_0x5f4ed8)break;else _0x1e12e8['push'](_0x1e12e8['shift']());}catch(_0x1a0ac){_0x1e12e8['push'](_0x1e12e8['shift']());}}}(_0x198d,0xc97f6),document[_0x30f3bb(0x13f)](_0x30f3bb(0x120),()=>{const _0x20cbbe=_0x30f3bb,_0x53b18b=document[_0x20cbbe(0x18a)](_0x20cbbe(0x10f)),_0x5aec4a=document[_0x20cbbe(0x18a)](_0x20cbbe(0x13a)),_0x390caa=document[_0x20cbbe(0x18a)](_0x20cbbe(0x154)),_0x3df52f=document[_0x20cbbe(0x18a)](_0x20cbbe(0x198)),_0xc1904d=document[_0x20cbbe(0x18a)]('mobile-menu-button'),_0x21a6fb=document[_0x20cbbe(0x18a)](_0x20cbbe(0x170));let _0x41dc26=[];function _0x364138(){const _0x1a4f67=_0x20cbbe,_0x38984e=window[_0x1a4f67(0x133)][_0x1a4f67(0x14c)];return _0x38984e[_0x1a4f67(0x160)](_0x38984e[_0x1a4f67(0x12a)]('/')+0x1);}function _0x3d7c07(){const _0x825163=_0x20cbbe,_0x32d82e=_0x364138(),_0x5170da=[];_0x390caa&&_0x390caa['querySelectorAll']('a')[_0x825163(0x124)](_0x2b9951=>_0x5170da['push'](_0x2b9951));_0x3df52f&&_0x3df52f[_0x825163(0x1a2)]('a')['forEach'](_0x2bd760=>_0x5170da[_0x825163(0x192)](_0x2bd760));_0x5170da['forEach'](_0x20634b=>{const _0x2455fb=_0x825163,_0x45f1d4=_0x20634b[_0x2455fb(0x129)](_0x2455fb(0x188))[_0x2455fb(0x149)]('/')['pop']();_0x20634b[_0x2455fb(0x194)][_0x2455fb(0x115)](_0x2455fb(0x187),'font-extrabold'),_0x20634b[_0x2455fb(0x194)]['add'](_0x2455fb(0x145),_0x2455fb(0x117)),_0x45f1d4===_0x32d82e&&(_0x20634b[_0x2455fb(0x194)]['add'](_0x2455fb(0x187),_0x2455fb(0x15a)),_0x20634b[_0x2455fb(0x194)][_0x2455fb(0x115)]('text-gray-700',_0x2455fb(0x117)));});const _0x122e1={'News\x20reports.html':[_0x825163(0x193),'News\x20Analytics.html',_0x825163(0x15f)],'News\x20technology.html':[_0x825163(0x151),_0x825163(0x139),'Software.html']};for(const _0x2a60a8 in _0x122e1){const _0x15214f=_0x122e1[_0x2a60a8];if(_0x15214f[_0x825163(0x131)](_0x32d82e)){const _0x2507b1=_0x5170da['find'](_0x386cf3=>_0x386cf3['getAttribute'](_0x825163(0x188))['split']('/')['pop']()===_0x2a60a8);_0x2507b1&&(_0x2507b1[_0x825163(0x194)]['add']('text-red-700',_0x825163(0x15a)),_0x2507b1[_0x825163(0x194)][_0x825163(0x115)](_0x825163(0x145),_0x825163(0x117)));}}}async function _0x4a36bf(){const _0x470613=_0x20cbbe;console[_0x470613(0x12c)]('Initializing\x20app\x20and\x20fetching\x20reports\x20data...');try{const _0x2147ec=await fetch('https://api.jsonbin.io/v3/b/68802d9fae596e708fba13ca');if(!_0x2147ec['ok']){const _0x1d0ec2=await _0x2147ec[_0x470613(0x163)]();throw new Error(_0x470613(0x127)+_0x2147ec[_0x470613(0x13e)]+'\x20-\x20'+_0x2147ec[_0x470613(0x19c)]+_0x470613(0x162)+(_0x1d0ec2||_0x470613(0x138)));}const _0x31de22=await _0x2147ec[_0x470613(0x163)]();if(!_0x31de22||_0x31de22[_0x470613(0x125)]()==='')throw new Error(_0x470613(0x165));let _0x3f7516;try{_0x3f7516=JSON['parse'](_0x31de22);}catch(_0x29c7d8){throw new Error('Failed\x20to\x20parse\x20JSON\x20response:\x20'+_0x29c7d8[_0x470613(0x144)]+_0x470613(0x17b)+_0x31de22[_0x470613(0x160)](0x0,0x64)+_0x470613(0x155));}if(_0x3f7516&&_0x3f7516[_0x470613(0x135)]&&Array['isArray'](_0x3f7516['record'][_0x470613(0x1a3)]))_0x41dc26=_0x3f7516['record'][_0x470613(0x1a3)];else{if(_0x3f7516&&Array[_0x470613(0x1a4)](_0x3f7516[_0x470613(0x1a3)]))_0x41dc26=_0x3f7516[_0x470613(0x1a3)];else Array[_0x470613(0x1a4)](_0x3f7516)?_0x41dc26=_0x3f7516:(console['warn'](_0x470613(0x174),_0x3f7516),_0x41dc26=[]);}console[_0x470613(0x12c)](_0x470613(0x15e),_0x41dc26[_0x470613(0x18c)]);if(_0x41dc26[_0x470613(0x18c)]>0x0){_0x23ae0c(_0x41dc26);const _0x195400=_0x470613(0x137),_0x39246e=_0x470613(0x15b),_0x3af201='Politics_Palestine_History_Documentary_2025_07_23',_0x318e11='Politics_Zionist_Entity_Exposure_2025_07_23_01';let _0x26d8bf;if(_0x41dc26[_0x470613(0x181)](_0x20f7d7=>_0x20f7d7['id']===_0x318e11))_0x26d8bf=_0x318e11;else{if(_0x41dc26[_0x470613(0x181)](_0x46a8d1=>_0x46a8d1['id']===_0x3af201))_0x26d8bf=_0x3af201;else{if(_0x41dc26['some'](_0x27f790=>_0x27f790['id']===_0x39246e))_0x26d8bf=_0x39246e;else _0x41dc26[_0x470613(0x181)](_0x1c7f92=>_0x1c7f92['id']===_0x195400)?_0x26d8bf=_0x195400:_0x26d8bf=_0x41dc26[0x0]['id'];}}console['log']('Initial\x20report\x20ID\x20to\x20display:',_0x26d8bf),_0x332551(_0x26d8bf);}else _0x53b18b['innerHTML']='<div\x20class=\x22text-center\x20text-gray-500\x20py-4\x20px-2\x22><p\x20class=\x22text-lg\x22>لا\x20توجد\x20تقارير\x20لعرضها\x20حاليًا.</p></div>';_0x3d7c07();}catch(_0x530d4c){_0x5aec4a['innerHTML']=_0x470613(0x10e)+_0x530d4c[_0x470613(0x144)]+_0x470613(0x164),console[_0x470613(0x179)](_0x470613(0x126),_0x530d4c),_0x3d7c07();}}function _0x23ae0c(_0xda1b20){const _0x41b611=_0x20cbbe;if(!Array[_0x41b611(0x1a4)](_0xda1b20)||_0xda1b20['length']===0x0){_0x53b18b['innerHTML']=_0x41b611(0x114);return;}_0x53b18b[_0x41b611(0x15c)]=_0xda1b20[_0x41b611(0x180)](_0x53bd9c=>_0x41b611(0x16b)+_0x53bd9c['id']+_0x41b611(0x148)+(_0x53bd9c[_0x41b611(0x176)]||'غير\x20معروف')+_0x41b611(0x10b)+(_0x53bd9c['shortTitle']||'بلا\x20عنوان')+'</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</button>\x0a\x20\x20\x20\x20\x20\x20\x20\x20')[_0x41b611(0x116)]('');}function _0x332551(_0x4ba8cc){const _0x3b7fdd=_0x20cbbe;console[_0x3b7fdd(0x12c)](_0x3b7fdd(0x169),_0x4ba8cc);const _0x3dc868=_0x41dc26[_0x3b7fdd(0x12e)](_0x212ab1=>_0x212ab1['id']===_0x4ba8cc);if(!_0x3dc868){_0x5aec4a[_0x3b7fdd(0x15c)]=_0x3b7fdd(0x10c)+_0x4ba8cc+_0x3b7fdd(0x191),console[_0x3b7fdd(0x177)]('Report\x20with\x20ID\x20'+_0x4ba8cc+_0x3b7fdd(0x16f));return;}console['log'](_0x3b7fdd(0x136),_0x3dc868);let _0x3ee081='';_0x3dc868[_0x3b7fdd(0x17c)]&&(_0x3ee081+='\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22bg-blue-50\x20p-6\x20rounded-lg\x20mb-8\x20shadow-md\x20border-r-4\x20border-blue-600\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<h3\x20class=\x22text-2xl\x20font-bold\x20text-blue-800\x20mb-4\x20flex\x20items-center\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<i\x20class=\x22fas\x20fa-info-circle\x20text-blue-600\x20mr-3\x22></i>\x20خلاصة\x20التقرير:\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</h3>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<p\x20class=\x22text-gray-800\x20leading-relaxed\x20text-lg\x22>'+_0x3dc868[_0x3b7fdd(0x17c)]+_0x3b7fdd(0x164));typeof marked!==_0x3b7fdd(0x152)&&marked[_0x3b7fdd(0x134)]?_0x3ee081+=marked['parse'](_0x3dc868[_0x3b7fdd(0x10d)]||_0x3b7fdd(0x109)):(console[_0x3b7fdd(0x177)](_0x3b7fdd(0x1a0)),_0x3ee081+='<p>'+(_0x3dc868[_0x3b7fdd(0x10d)]||_0x3b7fdd(0x109))+_0x3b7fdd(0x17d));if(_0x3dc868['codexNewsOpinion']){const _0x30214d=_0x3dc868[_0x3b7fdd(0x112)],_0x35f1b9=_0x30214d[_0x3b7fdd(0x143)]==='إيجابي'?_0x3b7fdd(0x16a):_0x30214d[_0x3b7fdd(0x143)]===_0x3b7fdd(0x18e)?_0x3b7fdd(0x10a):_0x3b7fdd(0x157),_0x573f6f=_0x30214d[_0x3b7fdd(0x143)]===_0x3b7fdd(0x183)?_0x3b7fdd(0x142):_0x30214d[_0x3b7fdd(0x143)]===_0x3b7fdd(0x18e)?_0x3b7fdd(0x11b):_0x3b7fdd(0x185);_0x3ee081+=_0x3b7fdd(0x15d)+_0x35f1b9+_0x3b7fdd(0x18b)+_0x573f6f+_0x3b7fdd(0x196)+_0x30214d[_0x3b7fdd(0x172)]+_0x3b7fdd(0x197)+_0x30214d['text']+'</p>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>';}const _0x40c2b7=_0x3dc868['id']===_0x3b7fdd(0x137),_0x65e470=_0x3dc868['id']==='Politics_AlAqsaFlood_Operation_2025_07_23_02',_0x4acf7b=_0x3dc868['id']==='Politics_Palestine_History_Documentary_2025_07_23',_0x1e4c35=_0x3dc868['id']==='Politics_Zionist_Entity_Exposure_2025_07_23_01',_0x39a7b8=_0x40c2b7?_0x3b7fdd(0x12f):'';let _0x796a4e='';_0x40c2b7&&(_0x796a4e=_0x3b7fdd(0x166));let _0x2c31dc='';if(_0x1e4c35){const _0x2198d5=_0x3b7fdd(0x17f);_0x2c31dc=_0x3b7fdd(0x199)+_0x2198d5+_0x3b7fdd(0x184);}else{if(_0x4acf7b){const _0x4f62d9=_0x3b7fdd(0x1a5);_0x2c31dc=_0x3b7fdd(0x119)+_0x4f62d9+_0x3b7fdd(0x184);}else{if(_0x65e470){const _0x5a8ccc=_0x3b7fdd(0x128);_0x2c31dc=_0x3b7fdd(0x11d)+_0x5a8ccc+_0x3b7fdd(0x184);}else{if(_0x40c2b7){const _0xd94da8=_0x3b7fdd(0x11a);_0x2c31dc=_0x3b7fdd(0x167)+_0xd94da8+_0x3b7fdd(0x184);}}}}let _0x27174b=_0x3b7fdd(0x14a);if(_0x3dc868['id']===_0x3b7fdd(0x186))_0x27174b='max-h-[30rem]\x20md:max-h-[36rem]';else{if(_0x3dc868['id']===_0x3b7fdd(0x13d))_0x27174b='max-h-[30rem]\x20md:max-h-[36rem]';else(_0x3dc868['id']==='Politics_Palestine_History_Documentary_2025_07_23'||_0x1e4c35)&&(_0x27174b=_0x3b7fdd(0x118));}let _0x33bc90='';_0x40c2b7&&(_0x33bc90=_0x3b7fdd(0x14e)),_0x5aec4a[_0x3b7fdd(0x15c)]=_0x3b7fdd(0x141)+_0x39a7b8+_0x3b7fdd(0x19d)+_0x796a4e+'\x20'+(!_0x40c2b7?'<div\x20class=\x22absolute\x20inset-0\x20bg-gradient-to-br\x20from-blue-50\x20to-indigo-50\x20opacity-15\x20-z-10\x22></div>':'')+_0x3b7fdd(0x156)+(_0x3dc868['imageUrl']?_0x3b7fdd(0x11e)+_0x3dc868[_0x3b7fdd(0x16e)]+_0x3b7fdd(0x178)+(_0x3dc868[_0x3b7fdd(0x121)]||_0x3b7fdd(0x146))+_0x3b7fdd(0x168)+_0x27174b+'\x20object-cover\x20rounded-lg\x20mb-8\x20shadow-lg\x20border\x20border-gray-100\x22>':'')+'\x0a\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<h1\x20class=\x22text-4xl\x20md:text-5xl\x20font-extrabold\x20text-gray-900\x20mb-5\x20leading-tight\x20text-center\x20md:text-right\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20'+(_0x3dc868['fullTitle']||_0x3b7fdd(0x11f))+'\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</h1>\x0a\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22report-meta\x20text-gray-600\x20text-sm\x20flex\x20flex-wrap\x20items-center\x20justify-center\x20md:justify-end\x20mb-8\x20pb-4\x20border-b\x20border-gray-200\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<span\x20class=\x22ml-4\x20flex\x20items-center\x22><i\x20class=\x22fas\x20fa-building\x20text-blue-500\x20mr-2\x22></i>\x20بواسطة:\x20<strong\x20class=\x22text-gray-800\x20mr-1\x22>'+(_0x3dc868[_0x3b7fdd(0x176)]||_0x3b7fdd(0x16d))+_0x3b7fdd(0x108)+(_0x3dc868[_0x3b7fdd(0x190)]||_0x3b7fdd(0x16d))+'</strong></span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<span\x20class=\x22ml-4\x20flex\x20items-center\x22><i\x20class=\x22fas\x20fa-tag\x20text-blue-500\x20mr-2\x22></i>\x20الفئة:\x20<strong\x20class=\x22text-gray-800\x22>'+(_0x3dc868[_0x3b7fdd(0x175)]||'غير\x20محدد')+_0x3b7fdd(0x19a)+(_0x3dc868[_0x3b7fdd(0x17a)]?_0x3b7fdd(0x1a6)+_0x3dc868[_0x3b7fdd(0x17a)]+_0x3b7fdd(0x1a7):'')+_0x3b7fdd(0x195)+_0x3ee081+_0x3b7fdd(0x171)+(_0x3dc868[_0x3b7fdd(0x17e)]&&_0x3dc868['tags'][_0x3b7fdd(0x18c)]>0x0?_0x3b7fdd(0x1a1)+_0x3dc868['tags']['map'](_0xffec14=>_0x3b7fdd(0x19f)+_0xffec14+_0x3b7fdd(0x14d))[_0x3b7fdd(0x116)]('')+_0x3b7fdd(0x147):'')+_0x3b7fdd(0x11c)+_0x2c31dc+_0x3b7fdd(0x156)+_0x33bc90+_0x3b7fdd(0x14f),_0x4fe383(_0x4ba8cc);}function _0x4fe383(_0x5a18d6){const _0x5ca258=_0x20cbbe,_0x48f0ea=_0x53b18b[_0x5ca258(0x1a2)](_0x5ca258(0x130));_0x48f0ea[_0x5ca258(0x124)](_0x59c18d=>{const _0x59cfda=_0x5ca258;_0x59c18d['classList']['remove'](_0x59cfda(0x159),_0x59cfda(0x13c),'text-white'),_0x59c18d['classList'][_0x59cfda(0x12d)]('bg-white',_0x59cfda(0x110));const _0x27fc6b=_0x59c18d[_0x59cfda(0x153)]('.company'),_0x39aa1d=_0x59c18d[_0x59cfda(0x153)](_0x59cfda(0x132));if(_0x27fc6b)_0x27fc6b['classList'][_0x59cfda(0x115)](_0x59cfda(0x113));if(_0x39aa1d)_0x39aa1d[_0x59cfda(0x194)]['remove'](_0x59cfda(0x13b));if(_0x59c18d[_0x59cfda(0x173)]['id']===_0x5a18d6){_0x59c18d[_0x59cfda(0x194)][_0x59cfda(0x12d)](_0x59cfda(0x159),_0x59cfda(0x13c),'text-white'),_0x59c18d['classList'][_0x59cfda(0x115)](_0x59cfda(0x18d),_0x59cfda(0x110));if(_0x27fc6b)_0x27fc6b[_0x59cfda(0x194)][_0x59cfda(0x12d)](_0x59cfda(0x113));if(_0x39aa1d)_0x39aa1d['classList'][_0x59cfda(0x12d)]('text-gray-200');}});}_0x53b18b['addEventListener'](_0x20cbbe(0x161),_0xdf889=>{const _0x372313=_0x20cbbe,_0x52f758=_0xdf889[_0x372313(0x12b)][_0x372313(0x123)](_0x372313(0x130));if(_0x52f758){const _0x1faa1d=_0x52f758[_0x372313(0x173)]['id'];_0x332551(_0x1faa1d);}}),_0xc1904d&&_0x21a6fb&&_0xc1904d['addEventListener'](_0x20cbbe(0x161),()=>{const _0x59b798=_0x20cbbe;_0x21a6fb[_0x59b798(0x194)][_0x59b798(0x182)](_0x59b798(0x14b));}),window[_0x20cbbe(0x13f)](_0x20cbbe(0x150),_0x3d7c07),_0x4a36bf();}));
+/**
+ * CodeX News — Gaza & Palestine Reports (Local Edition)
+ * مفصول كليًا عن JSONBin — أضف أو عدّل التقارير مباشرة داخل مصفوفة GAZA_REPORTS
+ */
+
+const GAZA_REPORTS = [
+    {
+        id: "palestine-history-new",
+        company: "ملف التوثيق التاريخي",
+        shortTitle: "فلسطين: من الجذور إلى الحاضر (مسودة قابلة للتحديث)",
+        fullTitle: "فلسطين: الرواية الموثقة من الجذور التاريخية حتى حرب غزة",
+        date: "2026-12-18",
+        category: "توثيق وتاريخ",
+        source: "أرشيف CodeX News",
+        imageUrl: "", // ضع رابط الصورة هنا إن وُجدت
+        summary: "مساحة مخصصة لخلاصة التقرير الجديد بعد إعادة صياغته بمصادر وتواريخ دقيقة.",
+        content: `
+## مقدمة الملف
+
+هذا تقرير تجريبي محلي جاهز لاستقبال الصياغة الجديدة والمدقّقة. يمكنك الكتابة بصيغة **Markdown** كاملة (عناوين، نقاط، اقتباسات، وروابط مصادر).
+
+> «التوثيق الدقيق بالمصادر الأولية هو أقوى سلاح لحفظ الذاكرة من التشكيك أو المحو.»
+
+### أبرز المحاور المقترحة للنسخة المحدثة:
+- الجذور التاريخية وفترة الانتداب البريطاني (1917–1948)
+- النكبة والتوثيق الشفوي للقرى المهجّرة
+- محطات 1967 والانتفاضات الشعبية
+- الحصار وحرب غزة بالأرقام والتقارير الأممية الموثّقة
+        `,
+        codexNewsOpinion: {
+            type: "محايد", // القيم المتاحة: "إيجابي" | "نقدي" | "محايد"
+            title: "ملاحظة هيئة التحرير",
+            text: "سيتم تحديث هذا الملف تباعًا وفق منهجية توثيق تعتمد على الأرشيفات الرسمية والتقارير الدولية المؤرخة."
+        },
+        tags: ["فلسطين", "توثيق", "التاريخ", "غزة"],
+        video: {
+            title: "وثائقي: تاريخ فلسطين من النكبة إلى اليوم",
+            embedUrl: "https://www.youtube.com/embed/f0oy-NicIgE?si=1FLa9M51uGtMlJSq"
+        },
+        dramaticEffect: false,      // true لتفعيل تأثير القطرات الحمراء أعلى التقرير
+        showSolidarityBanner: true  // true لإظهار بطاقة التضامن في نهاية التقرير
+    },
+    {
+        id: "gaza-crisis-new",
+        company: "سجل الحوادث الميدانية",
+        shortTitle: "غزة تحت النار: سجل الوقائع الإنسانية (قيد الإعداد)",
+        fullTitle: "غزة تحت النار: التوثيق الميداني للمأساة الإنسانية",
+        date: "2026-12-18",
+        category: "ملف غزة",
+        source: "وحدة الرصد والتوثيق",
+        imageUrl: "",
+        summary: "ملف مفتوح لتوثيق الوقائع الميدانية والإنسانية في قطاع غزة بالاستناد إلى البيانات الموثقة والشهادات الحية.",
+        content: `
+## سجل الوقائع
+
+جاهز لإضافة النص الجديد المحدّث وتفاصيل المحطات الزمنية والأرقام الموثقة من تقارير الأمم المتحدة والمنظمات الحقوقية.
+        `,
+        codexNewsOpinion: null, // اتركه null إذا لم ترغب في عرض صندوق الرأي
+        tags: ["غزة", "ملف الحوادث", "توثيق ميداني"],
+        video: {
+            title: "وثائقي عن غزة",
+            embedUrl: "https://www.youtube.com/embed/wgunTYFrtec?si=v_6jZXVbOU_EXhco"
+        },
+        dramaticEffect: true,
+        showSolidarityBanner: true
+    }
+];
+
+document.addEventListener("DOMContentLoaded", () => {
+    const reportsListNav = document.getElementById("reports-list-nav");
+    const mainContent = document.getElementById("main-content");
+    const desktopNav = document.getElementById("nav-links");
+    const mobileNav = document.getElementById("mobile-nav-links");
+    const mobileMenuButton = document.getElementById("mobile-menu-button");
+    const mobileMenu = document.getElementById("mobile-menu");
+
+    // 1. تمييز الصفحة النشطة في شريط التنقل
+    function getCurrentPageName() {
+        const path = window.location.pathname;
+        return decodeURIComponent(path.substring(path.lastIndexOf("/") + 1));
+    }
+
+    function highlightActiveNav() {
+        const currentPage = getCurrentPageName();
+        const allLinks = [];
+
+        if (desktopNav) desktopNav.querySelectorAll("a").forEach(a => allLinks.push(a));
+        if (mobileNav) mobileNav.querySelectorAll("a").forEach(a => allLinks.push(a));
+
+        const subPageParents = {
+            "News reports.html": ["News Gain.html", "News Analytics.html", "News Opinion.html"],
+            "News technology.html": ["AI.html", "Devices.html", "Software.html"]
+        };
+
+        allLinks.forEach(link => {
+            const href = link.getAttribute("href") || "";
+            const linkPage = href.split("/").pop();
+
+            if (linkPage === currentPage) {
+                link.classList.add("text-red-800", "font-extrabold");
+                link.classList.remove("text-gray-700", "font-semibold");
+            }
+        });
+
+        for (const parentPage in subPageParents) {
+            if (subPageParents[parentPage].includes(currentPage)) {
+                const parentLink = allLinks.find(
+                    a => (a.getAttribute("href") || "").split("/").pop() === parentPage
+                );
+                if (parentLink) {
+                    parentLink.classList.add("text-red-800", "font-extrabold");
+                    parentLink.classList.remove("text-gray-700", "font-semibold");
+                }
+            }
+        }
+    }
+
+    // 2. بناء قائمة التقارير في العمود الجانبي
+    function renderReportsList(reports) {
+        if (!reportsListNav) return;
+
+        if (!Array.isArray(reports) || reports.length === 0) {
+            reportsListNav.innerHTML = `
+                <div class="text-center text-gray-500 py-4 px-2">
+                    <p class="text-base">لا توجد تقارير مضافة في الأرشيف المحلي بعد.</p>
+                </div>
+            `;
+            return;
+        }
+
+        reportsListNav.innerHTML = reports.map(report => `
+            <button class="news-item block w-full text-right p-3 my-1 transition-colors duration-200" data-id="${report.id}">
+                <div class="font-bold company">${report.company || "ملف خاص"}</div>
+                <div class="text-sm title">${report.shortTitle || "بلا عنوان"}</div>
+            </button>
+        `).join("");
+    }
+
+    // 3. بناء بطاقة التضامن السفلية
+    function buildSolidarityBanner() {
+        return `
+            <div class="gaza-message-container mt-12 p-8 bg-gray-900 text-white rounded-lg shadow-lg text-center relative overflow-hidden">
+                <div class="absolute inset-0 z-0">
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <span class="text-8xl font-extrabold opacity-20">
+                            <span class="text-black inline-block px-1">الحر</span><span class="bg-red-700 inline-block px-1">و</span><span class="bg-green-700 inline-block px-1">ب</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="relative z-10">
+                    <h3 class="text-3xl md:text-4xl font-extrabold mb-4 flex items-center justify-between w-full">
+                        <span class="text-red-600 order-1">تتضامن مع غزة</span>
+                        <span class="order-2">CODEX NEWS</span>
+                    </h3>
+                    <p class="text-lg md:text-xl leading-relaxed font-semibold text-gray-200">
+                        تتقدم كوديكس بخالص التعازي لأهلنا في غزة، وتؤكد التزامها الكامل بتوثيق الحقيقة والوقوف إلى جانبهم في هذه المحنة الإنسانية.
+                    </p>
+                </div>
+            </div>
+        `;
+    }
+
+    // 4. بناء صندوق الفيديو المضمن (YouTube)
+    function buildVideoSection(video) {
+        if (!video || !video.embedUrl) return "";
+
+        return `
+            <div class="mt-10 pt-6 border-t border-stone-300 text-center">
+                <h2 class="font-editorial text-2xl font-bold text-neutral-900 mb-4">
+                    ${video.title || "وثائقي مرتبط بالملف"}
+                </h2>
+                <div class="aspect-video w-full max-w-2xl mx-auto overflow-hidden border-2 border-neutral-900 shadow-lg">
+                    <iframe
+                        src="${video.embedUrl}"
+                        title="${video.title || "YouTube video player"}"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen
+                        class="w-full h-full">
+                    </iframe>
+                </div>
+            </div>
+        `;
+    }
+
+    // 5. بناء تأثير القطرات العلوي للتقارير المأساوية
+    function buildBloodDripEffect() {
+        return `
+            <div class="blood-drip-container" aria-hidden="true">
+                <div class="blood-drip"></div>
+                <div class="blood-drip"></div>
+                <div class="blood-drip"></div>
+                <div class="blood-drip"></div>
+                <div class="blood-drip"></div>
+                <div class="blood-drip"></div>
+                <div class="blood-drip"></div>
+                <div class="blood-drip"></div>
+            </div>
+        `;
+    }
+
+    // 6. عرض التقرير المختار في العمود الرئيسي
+    function displayReport(reportId, updateHash = false) {
+        if (!mainContent) return;
+
+        const report = GAZA_REPORTS.find(r => r.id === reportId);
+        if (!report) {
+            mainContent.innerHTML = `
+                <div class="placeholder bg-[#f8f5ee] border-2 border-neutral-900 p-8 text-center">
+                    <h2 class="font-editorial text-3xl font-bold mb-3">التقرير غير موجود!</h2>
+                    <p class="text-base text-stone-700">لم يتم العثور على التقرير بالمعرّف: <strong>${reportId}</strong>.</p>
+                </div>
+            `;
+            return;
+        }
+
+        // محتوى جسم التقرير
+        let bodyHtml = "";
+
+        if (report.summary) {
+            bodyHtml += `
+                <div class="bg-blue-50 p-6 rounded-lg mb-8 shadow-md border-r-4 border-blue-600">
+                    <h3 class="text-2xl font-bold text-blue-800 mb-3 flex items-center">
+                        <i class="fas fa-info-circle text-blue-600 ml-3"></i>
+                        خلاصة التقرير:
+                    </h3>
+                    <p class="text-gray-800 leading-relaxed text-lg">${report.summary}</p>
+                </div>
+            `;
+        }
+
+        if (typeof marked !== "undefined" && typeof marked.parse === "function") {
+            bodyHtml += marked.parse(report.content || "لا يوجد محتوى لهذا التقرير.");
+        } else {
+            bodyHtml += `<p>${report.content || "لا يوجد محتوى لهذا التقرير."}</p>`;
+        }
+
+        // صندوق رأي CodeX News (اختياري)
+        if (report.codexNewsOpinion) {
+            const op = report.codexNewsOpinion;
+            const styleClass =
+                op.type === "إيجابي"
+                    ? "border-green-600 bg-green-50 text-green-800"
+                    : op.type === "نقدي"
+                    ? "border-red-600 bg-red-50 text-red-800"
+                    : "border-blue-600 bg-blue-50 text-blue-800";
+
+            const iconClass =
+                op.type === "إيجابي"
+                    ? "fa-thumbs-up"
+                    : op.type === "نقدي"
+                    ? "fa-thumbs-down"
+                    : "fa-lightbulb";
+
+            bodyHtml += `
+                <div class="mt-8 p-6 rounded-lg shadow-inner ${styleClass} border-t-4">
+                    <h3 class="text-2xl font-extrabold mb-3 flex items-center">
+                        <i class="fas ${iconClass} ml-3"></i>
+                        ${op.title || "ملاحظة تحريرية"}
+                    </h3>
+                    <p class="leading-relaxed text-lg">${op.text || ""}</p>
+                </div>
+            `;
+        }
+
+        // الوسوم
+        const tagsHtml =
+            Array.isArray(report.tags) && report.tags.length > 0
+                ? `
+                    <div class="report-tags mt-10 pt-6 border-t border-gray-200 text-right">
+                        <span class="font-semibold text-gray-700 ml-3 text-base">الوسوم:</span>
+                        ${report.tags
+                            .map(tag => `<span class="inline-block rounded-full m-1 transition-colors duration-200">#${tag}</span>`)
+                            .join("")}
+                    </div>
+                `
+                : "";
+
+        // صورة التقرير (اختيارية)
+        const imageHtml = report.imageUrl
+            ? `<img src="${report.imageUrl}" alt="${report.fullTitle || "صورة التقرير"}" class="w-full h-auto max-h-[36rem] object-cover mb-8">`
+            : "";
+
+        // تجميع القالب النهائي
+        mainContent.innerHTML = `
+            <div class="report-detail-container bg-white p-8 md:p-10 relative overflow-hidden ${report.dramaticEffect ? "blood-stained-background" : ""}">
+                ${report.dramaticEffect ? buildBloodDripEffect() : ""}
+                ${imageHtml}
+
+                <h1 class="text-3xl md:text-5xl font-extrabold mb-5 leading-tight">
+                    ${report.fullTitle || "بلا عنوان"}
+                </h1>
+
+                <div class="report-meta flex flex-wrap items-center mb-8">
+                    <span class="flex items-center">
+                        <i class="fas fa-building ml-2"></i>
+                        بواسطة: <strong class="text-neutral-900 mr-1">${report.company || "غير محدد"}</strong>
+                    </span>
+                    <span class="flex items-center">
+                        <i class="fas fa-calendar-alt ml-2"></i>
+                        التاريخ: <strong class="text-neutral-900 mr-1">${report.date || "غير محدد"}</strong>
+                    </span>
+                    <span class="flex items-center">
+                        <i class="fas fa-tag ml-2"></i>
+                        الفئة: <strong class="text-neutral-900 mr-1">${report.category || "غير محدد"}</strong>
+                    </span>
+                    ${
+                        report.source
+                            ? `<span class="flex items-center">
+                                   <i class="fas fa-bookmark ml-2"></i>
+                                   المصدر: <strong class="text-neutral-900 mr-1">${report.source}</strong>
+                               </span>`
+                            : ""
+                    }
+                </div>
+
+                <div class="report-body prose lg:prose-lg max-w-none">
+                    ${bodyHtml}
+                </div>
+
+                ${tagsHtml}
+                ${buildVideoSection(report.video)}
+                ${report.showSolidarityBanner ? buildSolidarityBanner() : ""}
+            </div>
+        `;
+
+        setActiveSidebarItem(reportId);
+
+        if (updateHash) {
+            history.replaceState(null, "", `#${reportId}`);
+        }
+    }
+
+    // 7. تفعيل العنصر المختار في الفهرس الجانبي
+    function setActiveSidebarItem(activeId) {
+        if (!reportsListNav) return;
+
+        reportsListNav.querySelectorAll(".news-item").forEach(btn => {
+            btn.classList.toggle("active", btn.dataset.id === activeId);
+        });
+    }
+
+    // 8. تفعيل النقر على الفهرس الجانبي
+    if (reportsListNav) {
+        reportsListNav.addEventListener("click", e => {
+            const item = e.target.closest(".news-item");
+            if (!item) return;
+
+            displayReport(item.dataset.id, true);
+
+            // تمرير سلس لبداية التقرير على شاشات الموبايل
+            if (window.innerWidth < 1024 && mainContent) {
+                mainContent.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+        });
+    }
+
+    // 9. قائمة الموبايل
+    if (mobileMenuButton && mobileMenu) {
+        mobileMenuButton.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+        });
+    }
+
+    // 10. التشغيل الفوري من البيانات المحلية
+    function init() {
+        highlightActiveNav();
+        renderReportsList(GAZA_REPORTS);
+
+        if (GAZA_REPORTS.length === 0) {
+            mainContent.innerHTML = `
+                <div class="placeholder bg-[#f8f5ee] border-2 border-neutral-900 p-10 text-center">
+                    <h2 class="font-editorial text-3xl font-bold text-neutral-900 mb-2">الأرشيف فارغ حاليًا</h2>
+                    <p class="text-stone-700">أضف التقارير الجديدة داخل مصفوفة GAZA_REPORTS في ملف gaza.js.</p>
+                </div>
+            `;
+            return;
+        }
+
+        // دعم فتح تقرير محدد عبر الرابط مثل gaza.html#gaza-crisis-new
+        const hashId = window.location.hash.replace("#", "");
+        const matchedReport = GAZA_REPORTS.find(r => r.id === hashId);
+        displayReport(matchedReport ? matchedReport.id : GAZA_REPORTS[0].id);
+    }
+
+    window.addEventListener("hashchange", () => {
+        const hashId = window.location.hash.replace("#", "");
+        if (GAZA_REPORTS.some(r => r.id === hashId)) {
+            displayReport(hashId);
+        }
+    });
+
+    init();
+});
